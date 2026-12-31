@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pengelola app (ganti dengan email Google pengelola saat publish di Firebase console)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ADMIN_EMAIL'
+        && request.auth.token.email_verified == true;
+    }
+    match /progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isAdmin(); // untuk backup oleh pengelola
+    }
+    // v168 Catatan "Hari ini aku belajar": hanya pemiliknya
+    match /users/{uid}/catatan/{hari} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // v190 Jurnal Alkitab: hanya pemiliknya
+    match /users/{uid}/jurnal/{hari} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /berkat/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+    // v184 Berkat dibagikan ke story: satu catatan per (berkat, pembagi), dibaca server untuk memberi tahu penulis. Hanya anggota.
+    match /bagi/{id} {
+      allow read, delete: if request.auth != null && resource.data.u == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['o', 'nk', 'u', 'at'])
+        && request.resource.data.at is number
+        && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.resource.data.u
+        && request.resource.data.u == request.auth.uid && request.resource.data.o != request.auth.uid
+        && request.resource.data.nk in get(/databases/$(database)/documents/berkat/$(request.resource.data.o)).data.notes;
+    }
+    match /resp/{id} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.u == request.auth.uid
+        && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
+    }
+    match /seen/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Laporan berkat: satu laporan per (berkat, pelapor)
+    match /report/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.u == request.auth.uid
+        && id == request.resource.data.o + '__' + request.resource.data.nk + '__' + request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
+    }
+    // Pemimpin pilihan pengelola (bukan admin): boleh membaca & menjawab pertanyaan anggota
+    function isLeader() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/pemimpin/$(request.auth.uid));
+    }
+    match /pemimpin/{uid} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+    // v172 Tanda peran di samping nama: peran/admin = {uid, nama}, diisi otomatis oleh akun pengelola
+    match /peran/{doc} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+    match /tanya/{id} {
+      allow create: if request.auth != null && request.resource.data.u == request.auth.uid;
+      allow read: if request.auth != null
+        && (resource.data.u == request.auth.uid || isLeader() || isAdmin());
+      allow update: if isLeader() || isAdmin();
+      allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
+    }
+    // v150 Sambutan anggota baru. groups/{gid}: pesan & ayat sambutan (diatur pemimpin/pengelola).
+    // groups/{gid}/members/{uid}: joinedAt, baru, nama, welcomedBy (siapa yang menyapa), seen (sambutan yang sudah dilihat).
+    match /groups/{gid} {
+      allow read: if request.auth != null;
+      allow write: if isLeader() || isAdmin();
+      match /members/{uid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.welcomedBy == [];
+        // pemilik mengubah datanya sendiri, tetapi tidak daftar penyapa
+        allow update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.welcomedBy == resource.data.welcomedBy;
+        // anggota lain hanya boleh menambahkan uid-nya sendiri ke welcomedBy
+        allow update: if request.auth != null && request.auth.uid != uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['welcomedBy'])
+          && request.resource.data.welcomedBy.hasAll(resource.data.welcomedBy)
+          && request.resource.data.welcomedBy.removeAll(resource.data.welcomedBy).hasOnly([request.auth.uid])
+          && request.resource.data.welcomedBy.size() <= 200;
+        allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      }
+    }
+    // Hanya untuk mengecek apakah yang login adalah pengelola
+    match /admin/{doc} {
+      allow read: if isAdmin();
+    }
+  }
+}
