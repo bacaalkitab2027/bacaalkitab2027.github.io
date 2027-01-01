@@ -1,0 +1,367 @@
+# Satu kalimat pengingat per hari, sesuai pasal PB/PL hari itu. Format: MMDD|Indonesia|English
+# Tidak boleh ada yang sama. Sesudah mengubah: node scripts/build-reminder-days.mjs
+0101|🎉 Hari pertama! Pada mulanya Allah menciptakan langit dan bumi, dan perjalananmu juga dimulai hari ini.|🎉 Day one! In the beginning God created the heavens and the earth, and your journey begins today too.
+0102|🍏 Ada ular dan buah terlarang hari ini. Yang boleh dipetik: bacaanmu! 😄|🍏 A snake and forbidden fruit today. The fruit you may pick: your reading! 😄
+0103|🚢 Bahtera Nuh siap berlayar. Naik sebelum pintunya ditutup!|🚢 Noah's ark is ready to sail. Hop on before the door closes!
+0104|🧱 Menara Babel dibangun tinggi-tinggi. Bangun kebiasaan bacamu saja yuk!|🧱 The tower of Babel goes up. Let's build your reading habit instead!
+0105|🧳 Abram dipanggil pergi ke negeri baru. Bacaan hari ini juga mengajakmu melangkah!|🧳 Abram is called to a new land. Today's reading invites you to step out too!
+0106|✨ Hitung bintang di langit kalau bisa! Janji Tuhan untuk Abram ada di bacaan hari ini.|✨ Count the stars if you can! God's promise to Abram is in today's reading.
+0107|🌸 Bunga bakung saja didandani Tuhan, apalagi kamu. Taruh dulu khawatirmu, buka Matius 6.|🌸 God even dresses the lilies, so how much more you. Put your worries down and open Matthew 6.
+0108|🐏 Tuhan menyediakan domba jantan di semak. Bacaanmu juga sudah disediakan!|🐏 God provided a ram in the thicket. Your reading is provided too!
+0109|🌬 Angin dan danau taat kepada Yesus. Semoga hatimu tenang lewat bacaan hari ini.|🌬 Wind and waves obey Jesus. May today's reading calm your heart.
+0110|🍲 Esau menukar hak kesulungan dengan semangkuk kacang merah. Jangan tukar waktu Firmanmu dengan rebahan ya 😄|🍲 Esau traded his birthright for a bowl of stew. Don't trade your time in the Word for a nap 😄
+0111|🪜 Tangga Yakub sampai ke langit. Naik satu anak tangga hari ini: buka bacaan!|🪜 Jacob's ladder reaches heaven. Climb one step today: open the reading!
+0112|💕 Tujuh tahun terasa seperti beberapa hari bagi Yakub, demi Rahel. Beberapa pasal pasti terasa sebentar!|💕 Seven years felt like a few days to Jacob, because of Rachel. A few chapters will fly by!
+0113|🤼 Yakub bergulat sampai fajar. Kamu cukup bergulat dengan rasa malas 5 menit 😄|🤼 Jacob wrestled until dawn. You only need to wrestle laziness for 5 minutes 😄
+0114|🫂 Esau berlari memeluk Yakub, dan Yesus memanggil semua yang lelah. Hari ini penuh pelukan, yuk baca!|🫂 Esau runs to hug Jacob, and Jesus calls everyone who is weary. Today is full of embraces, come read!
+0115|🧥 Jubah indah Yusuf sudah menunggu. Yuk, baca kisahnya!|🧥 Joseph's beautiful robe is waiting. Come read his story!
+0116|🍷 Juru minuman dan juru roti sama-sama bermimpi aneh di penjara. Yusuf tahu artinya, kamu sudah tahu?|🍷 The cupbearer and the baker both had strange dreams in prison. Joseph knew what they meant, do you?
+0117|🐄 Tujuh sapi gemuk, tujuh sapi kurus… jangan biarkan hari ini jadi hari kurus Firman!|🐄 Seven fat cows, seven thin cows… don't let today be thin on the Word!
+0118|🦪 Ada mutiara yang begitu berharga sampai semua harta dijual. Temukan di Matius 13 hari ini!|🦪 One pearl was worth selling everything for. Find it in Matthew 13 today!
+0119|😭 Yusuf akhirnya berkata: "Akulah Yusuf!" Siapkan tisu, ini salah satu reuni paling mengharukan.|😭 Joseph finally says, "I am Joseph!" Keep tissues ready, this is one of the most moving reunions.
+0120|🌊 Petrus berjalan di atas air. Kamu cukup berjalan ke bacaan hari ini 😄|🌊 Peter walked on water. You only need to walk over to today's reading 😄
+0121|🎁 Yang jahat diubah Tuhan jadi kebaikan. Tamat Kejadian hari ini, hore!|🎁 God turned evil into good. Genesis ends today, hooray!
+0122|🔥 Semak menyala tapi tidak terbakar habis! Musa menyimpang untuk melihatnya. Mampir sebentar juga yuk.|🔥 The bush is on fire but does not burn up! Moses turned aside to look. Stop by for a moment too.
+0123|🗣️ Musa bilang ia tidak pandai bicara, tapi Tuhan tetap mengutusnya. Alasanmu hari ini apa? 😄|🗣️ Moses said he wasn't good with words, yet God still sent him. What's your excuse today? 😄
+0124|🐸 Katak masuk sampai ke tempat tidur Firaun! Kabar baiknya, di Matius 17 Yesus bercahaya di atas gunung.|🐸 Frogs got all the way into Pharaoh's bed! Better news: in Matthew 17 Jesus shines on the mountain.
+0125|🦗 Mesir gelap tiga hari, tapi di tempat orang Israel ada terang. Nyalakan terangmu lewat bacaan hari ini.|🦗 Egypt was dark for three days, but Israel had light where they lived. Let today's reading light your day.
+0126|🚪 Malam Paskah pertama: makan dengan pinggang berikat dan siap berangkat. Kamu siap membaca?|🚪 The first Passover night: they ate dressed and ready to go. Are you ready to read?
+0127|🌊 Laut terbelah hari ini. Jalan kering sudah siap, tinggal kamu melangkah!|🌊 The sea parts today. The dry path is ready, you just need to step in!
+0128|🍞 Manna hari ini sudah turun. Ambil sebelum besok ya!|🍞 Today's manna has fallen. Collect it before tomorrow!
+0129|📜 Sepuluh Hukum turun hari ini. Jangan sampai alasan 'sibuk' jadi hukum kesebelas 😄|📜 The Ten Commandments arrive today. Don't let 'too busy' become the eleventh 😄
+0130|⛰️ Musa naik ke Gunung Sinai dan tinggal 40 hari 40 malam. Kamu naik sebentar saja hari ini, yuk!|⛰️ Moses went up Mount Sinai and stayed 40 days and 40 nights. You only need a short climb today!
+0131|🌿 Hosana! Yesus masuk Yerusalem naik keledai. Sambut Dia lewat bacaanmu!|🌿 Hosanna! Jesus rides into Jerusalem on a donkey. Welcome Him through your reading!
+0201|🔔 Jubah imam besar punya giringan emas yang berbunyi saat ia melayani. Ini bunyi giringan untukmu: waktunya baca!|🔔 The high priest's robe had gold bells that rang as he served. Here is your bell: time to read!
+0202|💌 Undangan pesta kawin sang raja ditolak banyak orang. Undangan bacaan hari ini jangan ditolak ya!|💌 Many turned down the king's wedding invitation. Don't turn down today's reading!
+0203|🐄 Baru ditinggal Musa sebentar, mereka sudah membuat anak lembu emas. Yuk, tetap setia hari ini.|🐄 Moses was away for a while and they had already made a golden calf. Let's stay faithful today.
+0204|✨ Wajah Musa bercahaya sesudah berbicara dengan Tuhan. Skincare terbaik ada di bacaan hari ini 😄|✨ Moses' face shone after speaking with the Lord. The best skincare is in today's reading 😄
+0205|🐥 Seperti induk ayam mengumpulkan anak-anaknya, begitu Yesus rindu kepada Yerusalem. Datanglah mendekat.|🐥 Like a hen gathering her chicks, so Jesus longed for Jerusalem. Come close today.
+0206|☁️ Kemah suci selesai dan kemuliaan Tuhan memenuhinya. Keluaran tamat hari ini, hore!|☁️ The tabernacle is finished and the Lord's glory fills it. Exodus ends today, hooray!
+0207|🧂 Korban sajian tidak boleh tanpa garam. Harimu juga jangan hambar, tambahkan Firman!|🧂 No grain offering was to lack salt. Don't let your day go bland either, add the Word!
+0208|🪔 Lima gadis membawa minyak cadangan, lima lupa. Isi minyakmu hari ini sebelum tengah malam!|🪔 Five girls brought extra oil, five forgot. Fill up yours today, before midnight!
+0209|🥤 Memberi minum orang yang haus ternyata dihitung untuk Raja. Lihat cerita lengkapnya di Matius 25.|🥤 Giving a drink to someone thirsty counted as giving it to the King. See the whole story in Matthew 25.
+0210|🌺 Seorang perempuan menuang minyak wangi mahal untuk Yesus. Berikan waktu terbaikmu untuk Dia hari ini.|🌺 A woman poured costly perfume on Jesus. Give Him your best time today.
+0211|😴 Di Getsemani para murid ketiduran. Kamu belum tidur, kan? Yuk berjaga bersama Yesus lewat bacaan ini.|😴 In Gethsemane the disciples fell asleep. You're still awake, right? Keep watch with Jesus in this reading.
+0212|🐓 Ayam berkokok dan Petrus teringat kata-kata Yesus. Notifikasi ini kokok kecil untukmu: waktunya baca!|🐓 The rooster crowed and Peter remembered what Jesus had said. Think of this as a small crow: time to read!
+0213|👑 Raja segala raja diberi mahkota duri. Bacalah pelan-pelan hari ini, Ia melakukannya untukmu.|👑 The King of kings was given a crown of thorns. Read slowly today, He did it for you.
+0214|❤️ "Kasihilah sesamamu manusia" ternyata sudah ada di Imamat 19. Hari ini juga tentang kasih di kayu salib.|❤️ "Love your neighbor" was already there in Leviticus 19. Today is also about love on the cross.
+0215|🌅 Ia sudah bangkit! Tamat Matius hari ini, hore!|🌅 He is risen! Matthew ends today, hooray!
+0216|📅 Kalender hari raya Tuhan dan awal Injil Markus bertemu hari ini. Catat juga: jadwal bacamu sekarang!|📅 The Lord's feast calendar meets the opening of Mark today. Add one more date: your reading, now!
+0217|🌄 Pagi-pagi benar Yesus pergi berdoa di tempat sunyi. Cari tempat sunyimu juga hari ini.|🌄 Very early in the morning Jesus went to a quiet place to pray. Find your quiet place today too.
+0218|🛏️ Empat orang membongkar atap demi membawa temannya kepada Yesus. Kamu cukup membuka Alkitab!|🛏️ Four people opened up a roof to bring their friend to Jesus. You only need to open your Bible!
+0219|🔢 Bilangan dimulai dengan sensus, dan Yesus memilih dua belas orang. Hari ini kamu ikut dihitung, kan?|🔢 Numbers starts with a census, and Jesus chooses twelve. Can we count you in today?
+0220|📦 Setiap kaum Lewi punya barang sendiri untuk dipikul. Bagianmu hari ini ringan: beberapa pasal saja!|📦 Each Levite clan had its own load to carry. Your share today is light: just a few chapters!
+0221|🙌 Tuhan memberkati engkau dan melindungi engkau! Berkat imam yang terkenal itu ada di Bilangan 6 hari ini.|🙌 The Lord bless you and keep you! That well-known priestly blessing is in Numbers 6 today.
+0222|⛵ Angin ribut mengamuk, tapi Yesus tidur di buritan. Bersama Dia, harimu bisa tenang juga.|⛵ The storm raged while Jesus slept in the stern. With Him, your day can be calm too.
+0223|☁️ Awan naik, umat berangkat. Awan berhenti, umat berkemah. Hari ini awannya berhenti di atas bacaanmu 😄|☁️ When the cloud lifted, they set out. When it settled, they camped. Today it has settled over your reading 😄
+0224|🍇 Setandan anggur Kanaan harus dipikul dua orang! Cicipi manisnya bacaan hari ini.|🍇 One cluster of grapes from Canaan took two men to carry! Taste how sweet today's reading is.
+0225|🧵 Israel memakai jumbai di ujung baju supaya ingat perintah Tuhan. Kamu punya notifikasi ini 😄|🧵 Israel wore tassels on their clothes to remember God's commands. You have this notification 😄
+0226|🌸 Tongkat kering Harun bertunas dan berbuah badam dalam semalam. Hati yang kering juga bisa bersemi!|🌸 Aaron's dry staff budded and bore almonds overnight. A dry heart can bloom again too!
+0227|💧 Air memancar dari bukit batu untuk umat yang haus. Haus hari ini? Minum dari Firman dulu.|💧 Water poured out of the rock for thirsty people. Thirsty today? Drink from the Word first.
+0228|🫏 Keledai Bileam saja bisa bicara. Masa kamu diam saja hari ini? 😄|🫏 Even Balaam's donkey spoke up. Will you stay quiet today? 😄
+0301|👀 Orang buta di Betsaida mula-mula melihat orang seperti pohon berjalan. Pelan-pelan semuanya jadi jelas, baca lagi yuk!|👀 The blind man at Bethsaida first saw people like walking trees. Bit by bit it all becomes clear, so keep reading!
+0302|🙏 "Aku percaya, tolonglah aku yang tidak percaya ini." Doa jujur seorang ayah ada di Markus 9.|🙏 "I believe, help my unbelief." A father's honest prayer is in Mark 9.
+0303|🏅 Para murid bertengkar soal siapa yang terbesar. Jawaban Yesus mengejutkan, cek di Markus 9!|🏅 The disciples argued about who was the greatest. Jesus' answer is a surprise, check Mark 9!
+0304|🐫 Unta lewat lubang jarum? Yang mustahil bagi manusia, mungkin bagi Allah. Menyelesaikan bacaan juga bisa!|🐫 A camel through the eye of a needle? What people can't do, God can. You can finish today's reading too!
+0305|🦯 Bartimeus disuruh diam, tapi berseru makin keras kepada Yesus. Semangat begini yang kita mau hari ini!|🦯 People told Bartimaeus to be quiet, so he called to Jesus even louder. That's the spirit for today!
+0306|🧭 Perjalanan sebelas hari jadi empat puluh tahun di padang gurun. Jangan tunda bacaanmu selama itu ya 😄|🧭 An eleven-day trip turned into forty years in the desert. Don't put off your reading that long 😄
+0307|👀 Dari puncak gunung, Musa memandang tanah perjanjian. Lihat janji Tuhan dari bacaanmu hari ini.|👀 From the mountaintop Moses looked over the promised land. See God's promises from your reading today.
+0308|👂 "Dengarlah, hai Israel!" Ulangan 6 mengajak kita mengasihi Tuhan dengan segenap hati. Kamu mendengar?|👂 "Hear, O Israel!" Deuteronomy 6 calls us to love the Lord with all our heart. Are you listening?
+0309|🍽️ Manusia hidup bukan dari roti saja. Sudah makan? Sekarang giliran makan Firman di Ulangan 8!|🍽️ We don't live on bread alone. Had your meal? Now feed on the Word in Deuteronomy 8!
+0310|🚪 Firman Tuhan ditulis di tiang pintu rumah supaya selalu diingat. Hari ini pintunya ada di layar HP-mu.|🚪 God's words were written on doorposts so no one would forget. Today your phone screen is the door.
+0311|⏰ "Berjaga-jagalah!" pesan Yesus di Markus 13. Alarm rohanimu baru saja berbunyi.|⏰ "Keep watch!" says Jesus in Mark 13. Your spiritual alarm just went off.
+0312|👑 Raja Israel wajib menyalin Taurat dan membacanya seumur hidup. Kamu tidak perlu menyalin, cukup baca 😄|👑 Israel's king had to copy out the Law and read it all his life. You don't need to copy it, just read 😄
+0313|🐦 Tuhan peduli sampai induk burung di sarangnya, di Ulangan 22. Apalagi kepadamu!|🐦 In Deuteronomy 22 God cares even for a mother bird on her nest. How much more for you!
+0314|🧺 Sisa panen sengaja ditinggalkan untuk orang miskin dan janda. Belajar murah hati dari Ulangan 24 yuk.|🧺 Part of the harvest was left behind for the poor and the widow. Learn generosity from Deuteronomy 24.
+0315|🧺 Hasil pertama dibawa dalam bakul untuk Tuhan. Berikan juga bagian pertama waktumu hari ini.|🧺 The first harvest was brought to the Lord in a basket. Give Him the first part of your time today.
+0316|✝️ Tirai Bait Suci terbelah dua dari atas sampai ke bawah. Jalan kepada Allah terbuka, datanglah.|✝️ The temple curtain was torn in two from top to bottom. The way to God is open, so come.
+0317|🪨 "Siapa yang akan menggulingkan batu itu?" Ternyata sudah terguling! Tamat Markus hari ini.|🪨 "Who will roll the stone away?" It was already rolled back! Mark ends today.
+0318|🤐 Zakharia tidak percaya kata malaikat, lalu jadi bisu. Lanjutkan kisahnya di Lukas 1, baca keras-keras juga boleh 😄|🤐 Zechariah doubted the angel and lost his voice. Follow the story in Luke 1, reading aloud is allowed 😄
+0319|👼 "Bagi Allah tidak ada yang mustahil," kata malaikat kepada Maria. Hari ini Ulangan juga tamat, hore!|👼 "Nothing is impossible with God," the angel tells Mary. Deuteronomy ends today too, hooray!
+0320|🧶 Seutas tali kirmizi di jendela Rahab menyelamatkan sekeluarga. Intip jendelanya di Yosua 2!|🧶 A scarlet cord in Rahab's window saved a whole family. Peek through that window in Joshua 2!
+0321|🎺 Tembok Yerikho mau runtuh! Tiup terompetnya, buka bacaannya!|🎺 Jericho's walls are about to fall! Blow the trumpet, open the reading!
+0322|👦 Umur dua belas, Yesus betah di Bait Allah sampai dicari orang tua-Nya. Betah juga yuk di bacaan hari ini!|👦 At twelve, Jesus stayed in the temple until His parents came looking. Linger in today's reading too!
+0323|☀️ Matahari berhenti di tengah langit di zaman Yosua. Harimu tidak bertambah panjang, jadi baca sekarang ya 😄|☀️ The sun stood still for Joshua. Your day won't get any longer, so read now 😄
+0324|📜 Yesus berdiri di Nazaret dan membaca gulungan kitab. Ikuti contoh-Nya hari ini!|📜 Jesus stood up in Nazareth and read from the scroll. Follow His example today!
+0325|⛰️ Umur 85 tahun, Kaleb masih meminta pegunungan untuk direbut. Masa kita kalah semangat?|⛰️ At 85, Caleb still asked for a mountain to conquer. Surely we can keep up with him?
+0326|🐟 Semalaman tidak dapat ikan, lalu jala penuh karena perkataan Yesus. Tebarkan jalamu di bacaan hari ini!|🐟 All night without a catch, then full nets at Jesus' word. Cast your net into today's reading!
+0327|🍷 Anggur baru perlu kantong yang baru. Siapkan hati yang segar untuk Lukas 5 hari ini.|🍷 New wine needs new wineskins. Bring a fresh heart to Luke 5 today.
+0328|🤝 Tidak satu pun janji Tuhan kepada Israel yang tidak dipenuhi. Buktinya ada di Yosua 21.|🤝 Not one of the Lord's promises to Israel failed. The proof is in Joshua 21.
+0329|🏠 "Aku dan seisi rumahku, kami akan beribadah kepada Tuhan!" Ajak serumah membaca penutup Yosua.|🏠 "As for me and my house, we will serve the Lord!" Invite the household to read the end of Joshua.
+0330|🪖 Seorang perwira percaya: satu kata dari Yesus sudah cukup. Hari ini kamu dapat berpasal-pasal kata-Nya!|🪖 A centurion believed one word from Jesus was enough. Today you get whole chapters of His word!
+0331|🌴 Debora memimpin Israel dari bawah pohon kurma. Cari tempat teduhmu dan baca kisahnya.|🌴 Deborah led Israel from under a palm tree. Find your own shade and read her story.
+0401|🏺 Gideon menang dengan 300 orang, sangkakala, dan buyung. Tuhan tidak butuh banyak, cukup hatimu.|🏺 Gideon won with 300 men, trumpets, and jars. God doesn't need much, just your heart.
+0402|🌳 Pohon-pohon mencari raja, dan yang mau malah semak duri! Dongeng unik ini ada di Hakim-hakim 9.|🌳 The trees went looking for a king, and only the thornbush said yes! Find this odd fable in Judges 9.
+0403|🧺 Lima ribu orang kenyang, masih sisa dua belas bakul. Bacaan hari ini juga cukup untuk dibagikan!|🧺 Five thousand were fed and twelve baskets were left over. Today's reading has enough to share too!
+0404|🍯 Simson menemukan madu di kerangka singa. Yang manis hari ini ada di Hakim-hakim 14.|🍯 Samson found honey in a lion's carcass. Today's sweet find is in Judges 14.
+0405|💇 Rambut Simson dipotong, tapi kemudian mulai tumbuh lagi. Semangat bacamu juga bisa tumbuh lagi!|💇 Samson's hair was cut, but then it began to grow again. Your zeal to read can grow back too!
+0406|🩹 Dua orang lewat begitu saja, orang Samaria berhenti. Berhentilah sebentar di Lukas 10 hari ini.|🩹 Two people walked on by, but the Samaritan stopped. Stop for a moment at Luke 10 today.
+0407|✊ Mintalah, carilah, ketoklah! Satu ketukan di layar, dan Lukas 11 terbuka untukmu.|✊ Ask, seek, knock! One tap on the screen and Luke 11 opens for you.
+0408|🌾 Rut setia kepada Naomi, lalu bertemu Boas di ladang. Seluruh kitab Rut selesai hari ini!|🌾 Ruth stayed loyal to Naomi, then met Boaz in the field. The whole book of Ruth in one day!
+0409|🕯️ "Samuel! Samuel!" Tuhan memanggil di malam hari. Jawab juga: bicaralah, Tuhan, aku mendengar.|🕯️ "Samuel! Samuel!" God called in the night. Answer too: speak, Lord, I'm listening.
+0410|🗿 Patung Dagon jatuh tertelungkup di depan tabut Tuhan, dua pagi berturut-turut! Lihat 1 Samuel 5.|🗿 The Dagon statue fell on its face before the ark, two mornings in a row! See 1 Samuel 5.
+0411|🫏 Saul pergi mencari keledai, pulangnya calon raja. Siapa tahu apa yang kamu temukan di bacaan hari ini!|🫏 Saul went looking for donkeys and came across a kingdom. Who knows what you'll find in today's reading!
+0412|🎒 Calon raja Saul malah bersembunyi di antara barang-barang. Jangan ikut sembunyi dari bacaanmu ya 😄|🎒 Saul, about to be king, hid among the baggage. Don't hide from your reading 😄
+0413|🧗 Yonatan memanjat tebing bersama satu pembawa senjata dan yakin Tuhan bisa menolong. Berani seperti dia yuk!|🧗 Jonathan climbed a cliff with one armor-bearer, sure that God could save. Let's be that brave!
+0414|🫒 Manusia melihat rupa, Tuhan melihat hati. Si bungsu penggembala domba diurapi hari ini!|🫒 People look at appearance, the Lord looks at the heart. The youngest, a shepherd boy, is anointed today!
+0415|🪨 Goliat besar, tapi satu batu licin cukup. Tuhan yang berperang, kamu tinggal baca!|🪨 Goliath was huge, but one smooth stone was enough. The Lord fights the battle, you just read!
+0416|🏃 Ayah itu berlari menyambut anaknya yang pulang. Sudah lama tidak baca? Pulanglah hari ini.|🏃 The father ran to welcome his son home. Been a while since you read? Come home today.
+0417|✂️ Daud bisa membalas Saul di gua, tapi hanya memotong punca jubahnya. Belajar menahan diri di 1 Samuel 24.|✂️ David could have struck Saul in the cave, but only cut off a corner of his robe. Learn restraint in 1 Samuel 24.
+0418|🥖 Abigail meredakan marah Daud dengan 200 roti dan kata-kata bijak. Kadang damai dimulai dari makanan 😄|🥖 Abigail calmed David's anger with 200 loaves and wise words. Sometimes peace starts with food 😄
+0419|🙌 Sepuluh orang kusta sembuh, hanya satu yang kembali berterima kasih. Jadilah yang satu itu hari ini!|🙌 Ten lepers were healed, only one came back to say thank you. Be that one today!
+0420|💪 Saat semua terasa hilang, Daud menguatkan hatinya di dalam Tuhan. Ambil kekuatan yang sama hari ini.|💪 When everything seemed lost, David found strength in the Lord. Draw the same strength today.
+0421|🚪 Seorang janda terus datang kepada hakim sampai didengar. Jangan jemu berdoa, kata Lukas 18.|🚪 A widow kept coming to the judge until he listened. Don't give up praying, says Luke 18.
+0422|💃 Daud menari sekuat tenaga di hadapan Tuhan. Boleh baca sambil goyang sedikit hari ini 😄|💃 David danced before the Lord with all his might. A little dancing while you read is fine 😄
+0423|🌳 Zakheus naik pohon untuk melihat Yesus. Pohonmu juga menunggumu!|🌳 Zacchaeus climbed a tree to see Jesus. Your tree is waiting for you too!
+0424|🪨 Kalau murid-murid diam, batu-batu akan berteriak! Jangan sampai didahului batu hari ini 😄|🪨 If the disciples kept quiet, the stones would cry out! Don't let the stones beat you today 😄
+0425|🪙 Gambar siapa di uang itu? Beri kepada Kaisar miliknya, dan kepada Allah milik-Nya: dirimu.|🪙 Whose image is on the coin? Give Caesar what is his, and give God what is His: you.
+0426|😢 Daud mendaki Bukit Zaitun sambil menangis, kakinya tanpa kasut. Tuhan juga menemanimu di hari yang berat.|😢 David climbed the Mount of Olives weeping and barefoot. God stays with you on hard days too.
+0427|🪙 Dua peser seorang janda dinilai Yesus paling banyak. Waktu kecilmu untuk Tuhan juga berharga.|🪙 Jesus counted a widow's two small coins as the biggest gift. Your small time with God matters too.
+0428|🌿 Lihat pohon ara: bertunas berarti musim panas sudah dekat. Langit dan bumi berlalu, perkataan Yesus tidak.|🌿 Look at the fig tree: new leaves mean summer is near. Heaven and earth will pass away, Jesus' words will not.
+0429|🎵 Daud bernyanyi: Tuhan bukit batuku! Jadikan 2 Samuel 22 lagu pembuka harimu.|🎵 David sings: the Lord is my rock! Let 2 Samuel 22 be today's opening song.
+0430|💧 Tiga pahlawan menembus perkemahan musuh demi seteguk air sumur Betlehem untuk Daud. Hari ini 2 Samuel tamat!|💧 Three warriors broke through enemy lines to bring David a drink from Bethlehem's well. 2 Samuel ends today!
+0501|👑 Salomo naik bagal kerajaan, sangkakala ditiup, dan rakyat bersorak. Masuki 1 Raja-raja dengan meriah!|👑 Solomon rides the royal mule, trumpets sound, and the people cheer. Enter 1 Kings with a shout!
+0502|💡 Boleh minta apa saja, Salomo memilih hikmat. Hikmat juga sedang menunggumu di bacaan hari ini.|💡 He could ask for anything, and Solomon chose wisdom. Wisdom is waiting in your reading today too.
+0503|🏛️ Bait Allah dibangun tujuh tahun, batu demi batu. Kebiasaan bacamu juga dibangun hari demi hari.|🏛️ The temple took seven years, stone by stone. Your reading habit is built day by day.
+0504|☁️ Awan memenuhi Bait Allah sampai para imam tidak tahan berdiri. Masuklah dengan hormat ke 1 Raja-raja 8.|☁️ A cloud filled the temple until the priests could not stand. Step into 1 Kings 8 with awe.
+0505|👣 Dua murid berjalan ke Emaus, dan Yesus ikut berjalan tanpa dikenali. Ia juga menemanimu membaca.|👣 Two disciples walked to Emmaus, and Jesus joined them unrecognized. He walks with you as you read too.
+0506|🐟 Sesudah bangkit, Yesus makan ikan goreng di depan murid-murid-Nya. Tamat Lukas hari ini, hore!|🐟 After rising, Jesus ate broiled fish in front of His disciples. Luke ends today, hooray!
+0507|💡 Pada mulanya adalah Firman. Kalimat pembuka Yohanes cocok sekali untuk membuka harimu.|💡 In the beginning was the Word. John's opening line is a fine way to open your day.
+0508|🐦 Burung gagak mengantar roti untuk Elia. Bacaanmu juga sudah diantar!|🐦 Ravens brought bread to Elijah. Your reading has been delivered too!
+0509|🍷 Air jadi anggur hari ini. Hari biasamu juga bisa jadi istimewa!|🍷 Water turns into wine today. Your ordinary day can become special too!
+0510|🌙 Nikodemus datang malam-malam dengan banyak pertanyaan. Punya pertanyaan juga? Bawa ke Yohanes 3.|🌙 Nicodemus came at night with many questions. Have some too? Bring them to John 3.
+0511|🌪️ Elia naik ke surga dalam angin badai, dan Elisa memungut jubahnya. Giliranmu meneruskan hari ini!|🌪️ Elijah went up to heaven in a whirlwind, and Elisha picked up his cloak. Your turn to carry on today!
+0512|🛁 Naaman harus mandi tujuh kali di Yordan. Bacaanmu cukup sekali saja hari ini 😄|🛁 Naaman had to dip in the Jordan seven times. You only need to read once today 😄
+0513|🔥 Elisa berdoa, lalu bujangnya melihat gunung penuh kuda dan kereta berapi. Kamu tidak berjuang sendirian.|🔥 Elisha prayed, and his servant saw the hills full of horses and chariots of fire. You are not fighting alone.
+0514|🛏️ Tiga puluh delapan tahun ia sakit, lalu Yesus berkata: bangunlah! Bangun juga yuk, buka Yohanes 5.|🛏️ He had been ill for thirty-eight years, then Jesus said: get up! Let's get up too and open John 5.
+0515|🔨 Imam Yoyada melubangi tutup peti untuk dana perbaikan Bait Allah. Sedikit demi sedikit, jadilah bukit!|🔨 Jehoiada the priest bored a hole in a chest lid to collect money for temple repairs. Little by little adds up!
+0516|🧒 Bekal seorang anak, lima roti dan dua ikan, cukup untuk ribuan orang. Serahkan waktumu yang sedikit itu.|🧒 One boy's five loaves and two fish fed thousands. Hand over the little time you have.
+0517|✉️ Hizkia membentangkan surat ancaman di hadapan Tuhan. Bentangkan juga bebanmu, lalu baca 2 Raja-raja 19.|✉️ Hezekiah spread the threatening letter before the Lord. Spread out your burdens too, then read 2 Kings 19.
+0518|🧭 "Tuhan, kepada siapakah kami akan pergi?" tanya Petrus. Jawabannya jelas, yuk tetap dekat Yesus.|🧭 "Lord, to whom shall we go?" asks Peter. The answer is clear, so let's stay close to Jesus.
+0519|🔥 Yerusalem jatuh, tapi kitabnya ditutup dengan seorang raja yang dibebaskan. Masih ada harapan di 2 Raja-raja 25.|🔥 Jerusalem falls, yet the book closes with a king set free. There is still hope in 2 Kings 25.
+0520|💦 "Siapa haus, datanglah kepada-Ku," seru Yesus. Silsilah 1 Tawarikh panjang, jadi minum dulu ya 😄|💦 "Whoever is thirsty, come to Me," Jesus calls. The family trees in 1 Chronicles are long, so drink up 😄
+0521|🙏 Di tengah daftar nama yang panjang, Yabes berdoa dan Allah mengabulkannya. Temukan doanya di 1 Tawarikh 4!|🙏 In the middle of a long list of names, Jabez prayed and God answered. Find his prayer in 1 Chronicles 4!
+0522|🔓 Kebenaran itu akan memerdekakan kamu. Mulai dari Yohanes 8 hari ini.|🔓 The truth will set you free. Start with John 8 today.
+0523|🍞 Ada yang menjaga pintu, ada yang membuat roti untuk rumah Tuhan. Tugasmu hari ini: membaca 1 Tawarikh 9!|🍞 Some guarded the gates, some baked bread for God's house. Your job today: read 1 Chronicles 9!
+0524|👁️ Yesus mengoleskan tanah di mata orang buta, lalu ia pulang dan bisa melihat. Mohon mata yang terbuka hari ini.|👁️ Jesus put mud on a blind man's eyes, and he came home seeing. Ask for open eyes today.
+0525|😎 "Aku tadinya buta, sekarang dapat melihat." Kesaksian paling singkat dan paling kuat ada di Yohanes 9.|😎 "I was blind, now I see." A short and powerful testimony, right there in John 9.
+0526|🐑 Domba mengenal suara gembalanya. Dengarkan suara Gembala yang Baik di Yohanes 10.|🐑 Sheep know their shepherd's voice. Listen to the Good Shepherd in John 10.
+0527|🔨 Daud menyiapkan bahan Bait Allah yang akan dibangun anaknya. Apa yang kamu siapkan dari bacaan hari ini?|🔨 David gathered materials for a temple his son would build. What will you store up from today's reading?
+0528|🎶 Ada 288 penyanyi terlatih untuk rumah Tuhan. Suaramu boleh ikut, sumbang juga tidak apa-apa 😄|🎶 The Lord's house had 288 trained singers. You may join in, even a little off-key 😄
+0529|🌄 Lazarus keluar dari kubur! Yuk, keluar sebentar dari kesibukan dan baca.|🌄 Lazarus walks out of the tomb! Step out of your busy day for a moment and read.
+0530|🎁 Umat bersukacita karena memberi dengan tulus hati. 1 Tawarikh tamat hari ini, hore!|🎁 The people rejoiced because they gave wholeheartedly. 1 Chronicles ends today, hooray!
+0531|🌴 Orang banyak membawa daun palem menyambut Yesus. Siapkan daun palemmu, Yohanes 12 menanti!|🌴 The crowd took palm branches to welcome Jesus. Get yours ready, John 12 is waiting!
+0601|🌾 Satu biji gandum jatuh ke tanah, mati, lalu menghasilkan banyak buah. Tanam Yohanes 12 di hatimu.|🌾 One grain of wheat falls, dies, and bears much fruit. Plant John 12 in your heart.
+0602|🦶 Sang Guru berlutut membasuh kaki murid-murid-Nya. Baca Yohanes 13, lalu layani satu orang hari ini.|🦶 The Teacher knelt to wash His disciples' feet. Read John 13, then serve one person today.
+0603|💞 Tanda murid Yesus: saling mengasihi. Perintah baru itu ada di bacaan hari ini.|💞 The mark of Jesus' disciples: love for one another. That new command is in today's reading.
+0604|🏡 Di rumah Bapa banyak tempat tinggal, dan Yesus menyiapkannya. Jangan gelisah, baca Yohanes 14.|🏡 The Father's house has many rooms, and Jesus is preparing a place. Don't be troubled, read John 14.
+0605|🍇 Ranting hanya berbuah kalau menempel pada pokoknya. Nempel dulu ke Yohanes 15 yuk!|🍇 A branch only bears fruit when it stays on the vine. Let's stay attached to John 15!
+0606|🎵 Yosafat menempatkan penyanyi di depan pasukan, dan Tuhan memberi kemenangan. Hadapi harimu dengan pujian!|🎵 Jehoshaphat put singers in front of the army, and the Lord gave victory. Face your day with praise!
+0607|🌍 "Kuatkanlah hatimu, Aku telah mengalahkan dunia." Kata-kata Yesus untuk hari yang berat, di Yohanes 16.|🌍 "Take heart, I have overcome the world." Jesus' words for a hard day, in John 16.
+0608|🙏 Di Yohanes 17 Yesus mendoakan orang yang akan percaya kelak. Itu termasuk kamu!|🙏 In John 17 Jesus prays for those who would believe later on. That includes you!
+0609|🧹 Hizkia membuka pintu Bait Allah dan membersihkannya. Saatnya bersih-bersih hati lewat 2 Tawarikh 29.|🧹 Hezekiah opened the temple doors and cleaned house. Time to tidy the heart with 2 Chronicles 29.
+0610|⛓️ Manasye, raja yang sangat jahat, merendahkan diri dan didengar Tuhan. Tidak ada kata terlambat.|⛓️ Manasseh, a very wicked king, humbled himself and God heard him. It is never too late.
+0611|👦 Yosia jadi raja pada umur delapan tahun dan mencari Tuhan sejak muda. 2 Tawarikh tamat hari ini!|👦 Josiah became king at eight and sought God while still young. 2 Chronicles ends today!
+0612|🎒 Pulang! Sesudah lama di pembuangan, umat berjalan kembali ke Yerusalem. Pulang juga ke Firman hari ini.|🎒 Going home! After long years in exile, the people travel back to Jerusalem. Come home to the Word today too.
+0613|🌷 Maria mengira Ia penunggu taman, sampai Yesus menyebut namanya. Ia juga mengenal namamu.|🌷 Mary thought He was the gardener, until Jesus said her name. He knows your name too.
+0614|🍳 "Marilah dan sarapanlah!" Yesus memanggang ikan di pantai. Yohanes tamat hari ini, selamat makan!|🍳 "Come and have breakfast!" Jesus has fish on the coals by the shore. John ends today, enjoy!
+0615|☁️ Yesus terangkat ke surga, dan murid-murid menatap langit. Sekarang tatap Kisah Para Rasul 1 dulu 😄|☁️ Jesus is taken up, and the disciples stare at the sky. Now stare at Acts 1 for a bit 😄
+0616|🔥 Lidah-lidah api turun hari ini. Nyalakan semangat bacamu!|🔥 Tongues of fire come down today. Light up your reading spirit!
+0617|🧱 Tembok Yerusalem selesai dalam 52 hari. Kalau dikerjakan tiap hari, yang besar pun jadi!|🧱 Jerusalem's wall was finished in 52 days. Work at it daily and even big things get done!
+0618|🦘 Orang lumpuh itu melompat-lompat sambil memuji Allah! Lompat juga ke Kisah Para Rasul 3 yuk.|🦘 The lame man went walking and leaping and praising God! Leap over to Acts 3 today.
+0619|🗣️ Petrus dan Yohanes orang biasa, tapi jelas pernah bersama Yesus. Semoga itu juga terlihat darimu.|🗣️ Peter and John were ordinary men, but it showed that they had been with Jesus. May it show in you too.
+0620|🎶 Dua paduan suara berbaris di atas tembok, dan sorak mereka terdengar sampai jauh. Nehemia tamat hari ini!|🎶 Two choirs marched along the wall, and their joy was heard far away. Nehemiah ends today!
+0621|👸 Gadis yatim piatu bernama Ester menjadi ratu Persia. Awal kisahnya ada di bacaan hari ini.|👸 An orphan girl named Esther becomes queen of Persia. Her story begins in today's reading.
+0622|🌙 Raja tidak bisa tidur, lalu minta dibacakan kitab sejarah. Satu malam itu mengubah segalanya di Ester 6!|🌙 The king couldn't sleep, so he had the record book read to him. That one night changed everything in Esther 6!
+0623|🎉 Dukacita berubah menjadi sukacita, lahirlah hari raya Purim. Ester tamat hari ini, mari rayakan!|🎉 Sorrow turned into joy, and the feast of Purim was born. Esther ends today, let's celebrate!
+0624|🤲 Tuhan yang memberi, Tuhan yang mengambil, terpujilah nama Tuhan. Duduklah sebentar bersama Ayub.|🤲 The Lord gave, the Lord has taken away, blessed be His name. Sit with Job for a while today.
+0625|🏜️ Ayub merasa sahabatnya seperti sungai yang kering saat dibutuhkan. Jadilah air bagi seseorang hari ini.|🏜️ Job's friends felt like streams that dry up when needed. Be water for someone today.
+0626|🌌 Stefanus melihat langit terbuka dan Yesus berdiri di sebelah kanan Allah. Arahkan matamu ke atas hari ini.|🌌 Stephen saw heaven open and Jesus standing at God's right hand. Lift your eyes today.
+0627|🦅 Tanyakan kepada binatang dan burung, kata Ayub, mereka tahu siapa Penciptanya. Kucingmu setuju 😄|🦅 Ask the animals and the birds, says Job, they know who made them. Your cat agrees 😄
+0628|🐎 Sida-sida Etiopia membaca Yesaya di atas kereta. Baca di kendaraan juga boleh, asal bukan kamu yang menyetir 😄|🐎 The Ethiopian read Isaiah in his chariot. Reading on the road is fine, as long as you're not driving 😄
+0629|⚡ Saulus melihat terang di jalan ke Damsyik. Semoga bacaanmu hari ini juga menerangi!|⚡ Saul saw a light on the road to Damascus. May today's reading light your way too!
+0630|✨ "Aku tahu: Penebusku hidup!" Di tengah derita, Ayub mengucapkannya. Setengah tahun hampir genap, hebat!|✨ "I know that my Redeemer lives!" Job says it in the midst of pain. Almost half a year done, well done!
+0701|🍽️ Petrus lapar, lalu melihat kain besar penuh binatang turun dari langit. Penasaran? Kisah Para Rasul 10!|🍽️ Peter was hungry, then saw a great sheet full of animals come down from heaven. Curious? Acts 10!
+0702|🥇 "Seandainya Ia menguji aku, aku akan timbul seperti emas." Ujianmu hari ini juga tidak sia-sia.|🥇 "When He has tested me, I will come out like gold." Your testing isn't wasted either.
+0703|✝️ Di Antiokhia murid-murid pertama kali disebut Kristen. Kenali asal namamu di Kisah Para Rasul 11.|✝️ In Antioch the disciples were first called Christians. Find where the name began in Acts 11.
+0704|🚪 Rode begitu girang sampai lupa membukakan pintu untuk Petrus! Jangan lupa buka bacaanmu ya 😄|🚪 Rhoda was so happy she forgot to open the door for Peter! Don't forget to open your reading 😄
+0705|⛵ Jemaat berpuasa dan berdoa, lalu Paulus dan Barnabas diutus. Perjalanan besar dimulai hari ini!|⛵ The church fasted and prayed, then Paul and Barnabas were sent. A great journey starts today!
+0706|💤 Elihu bilang Allah bisa berbicara lewat mimpi di malam hari. Hari ini Ia berbicara lewat Ayub 33.|💤 Elihu says God may speak in a dream at night. Today He speaks through Job 33.
+0707|⛈️ Kilat, guruh, salju, dan hujan: semuanya taat kepada Allah. Baca Ayub 37 sambil menatap langit.|⛈️ Lightning, thunder, snow, and rain: all of them obey God. Read Job 37 while you watch the sky.
+0708|🌪️ Akhirnya Tuhan menjawab Ayub dari dalam badai: di manakah engkau ketika Aku meletakkan dasar bumi?|🌪️ At last God answers Job out of the storm: where were you when I laid the earth's foundation?
+0709|🐊 Siapa berani memancing Lewiatan? Tenang, hari ini kamu cukup menamatkan kitab Ayub!|🐊 Who dares to catch Leviathan with a hook? Relax, today you only need to finish the book of Job!
+0710|🌳 Seperti pohon di tepi aliran air, daunnya tidak layu. Itu janji Mazmur 1, dan pohonmu setuju!|🌳 Like a tree planted by streams, its leaf does not wither. That's Psalm 1, and your tree agrees!
+0711|🎼 Tengah malam di penjara, Paulus dan Silas malah bernyanyi, lalu gempa membuka semua pintu!|🎼 Midnight in prison, Paul and Silas were singing, then an earthquake opened every door!
+0712|🔎 Orang Berea menyelidiki Kitab Suci setiap hari. Selamat, hari ini kamu juga orang Berea!|🔎 The Bereans examined the Scriptures every day. Congratulations, today you're a Berean too!
+0713|🏛️ Di Atena ada mezbah untuk "Allah yang tidak dikenal". Kenali Dia lebih dekat di Kisah Para Rasul 17.|🏛️ Athens had an altar "to an unknown god". Get to know Him better in Acts 17.
+0714|⛺ Paulus, Akwila, dan Priskila bekerja membuat kemah sambil memberitakan Injil. Kerja jalan, baca juga jalan!|⛺ Paul, Aquila, and Priscilla made tents and shared the gospel. Work goes on, and so does reading!
+0715|🪨 Ya Tuhan, bukit batuku, kubu pertahananku! Mazmur 18 pas untuk hari yang goyah.|🪨 The Lord is my rock and my fortress! Psalm 18 is just right for a shaky day.
+0716|🌠 Langit menceritakan kemuliaan Allah tanpa suara. Mazmur 19 mengajakmu mendengarkannya.|🌠 The heavens declare God's glory without a sound. Psalm 19 invites you to listen.
+0717|🪟 Eutikhus ketiduran saat Paulus berkhotbah, lalu jatuh dari jendela. Bacanya jangan di jendela ya 😄|🪟 Eutychus dozed off during Paul's sermon and fell from the window. Maybe don't read on a windowsill 😄
+0718|🔦 Tuhan adalah terangku, kepada siapakah aku harus takut? Nyalakan Mazmur 27 hari ini.|🔦 The Lord is my light, whom shall I fear? Switch on Psalm 27 today.
+0719|🕺 Ratapan berubah menjadi tarian di Mazmur 30. Sepanjang malam ada tangis, menjelang pagi sorak-sorai.|🕺 Mourning turns into dancing in Psalm 30. Weeping may last the night, but joy comes in the morning.
+0720|🎸 Petiklah kecapi baik-baik dan nyanyikan lagu baru! Mazmur 33 sudah siap dimainkan.|🎸 Play skillfully and sing a new song! Psalm 33 is ready to be played.
+0721|😋 Kecaplah dan lihatlah, betapa baiknya Tuhan! Menu hari ini: Mazmur 34.|😋 Taste and see that the Lord is good! On today's menu: Psalm 34.
+0722|🌿 Serahkan hidupmu kepada Tuhan dan percayalah, Ia akan bertindak. Mazmur 37 menunggumu.|🌿 Commit your way to the Lord, trust Him, and He will act. Psalm 37 is waiting for you.
+0723|🕵️ Keponakan Paulus membongkar rencana rahasia 40 orang lebih! Cerita seru ini ada di Kisah Para Rasul 23.|🕵️ Paul's nephew uncovers a secret plot by more than 40 men! Catch the drama in Acts 23.
+0724|⏳ Feliks bilang, "Nanti saja kalau ada waktu." Jangan jadi Feliks untuk bacaan hari ini 😄|⏳ Felix said, "Later, when it's convenient." Don't be a Felix with today's reading 😄
+0725|🏰 Diamlah dan ketahuilah bahwa Dialah Allah. Lima menit hening bersama Mazmur 46 yuk.|🏰 Be still and know that He is God. Take five quiet minutes with Psalm 46.
+0726|👏 Hai segala bangsa, bertepuk tanganlah! Mazmur 47 dibuka dengan tepuk tangan, kamu ikut?|👏 Clap your hands, all you nations! Psalm 47 opens with applause, will you join in?
+0727|🤍 Ciptakanlah hati yang tahir dalam diriku, ya Allah. Doa Daud di Mazmur 51 boleh jadi doamu.|🤍 Create in me a clean heart, O God. David's prayer in Psalm 51 can be yours.
+0728|🛟 Kapal Paulus pecah, tapi semua orang selamat sampai ke darat. Jangan sampai bacaanmu yang karam ya 😄|🛟 Paul's ship broke apart, yet everyone reached land safely. Don't let your reading sink today 😄
+0729|🐍 Ular berbisa menggigit tangan Paulus, dan ia tidak apa-apa! Ada juga Mazmur 56: air matamu disimpan Tuhan.|🐍 A viper bit Paul's hand and he was fine! And in Psalm 56, God keeps count of your tears.
+0730|🏠 Dua tahun Paulus menerima semua tamu di rumah sewaannya di Roma. Kisah Para Rasul tamat hari ini, hore!|🏠 For two years Paul welcomed everyone at his rented house in Rome. Acts ends today, hooray!
+0731|📣 "Aku mempunyai keyakinan yang kokoh dalam Injil," kata Paulus. Surat Roma dimulai hari ini!|📣 Paul is not ashamed of the gospel. His letter to the Romans begins today!
+0801|🌾 Tuhan memahkotai tahun dengan kebaikan-Nya. Awali Agustus dengan Mazmur 65 yang penuh panen.|🌾 God crowns the year with His goodness. Start August with Psalm 65 and its rich harvest.
+0802|🎁 Semua orang telah berbuat dosa, dan semua dibenarkan dengan cuma-cuma oleh kasih karunia. Roma 3, gratis!|🎁 All have sinned, and all are justified freely by grace. Romans 3, free of charge!
+0803|👴 Pemazmur minta Tuhan tetap menyertainya sampai putih rambutnya. Setia dari muda sampai tua, mulai hari ini!|👴 The psalmist asks God to stay with him even when his hair is gray. Faithful from young to old, starting today!
+0804|🕊️ Kristus mati untuk kita ketika kita masih berdosa. Kasih sebesar itu ada di Roma 5 hari ini.|🕊️ Christ died for us while we were still sinners. Love that big is in Romans 5 today.
+0805|👣 Jalan Tuhan melalui laut, tetapi jejak-Nya tidak kelihatan. Percayalah bersama Mazmur 77.|👣 God's path led through the sea, though His footprints were not seen. Trust Him with Psalm 77.
+0806|👨‍👩‍👧 Ceritakan perbuatan Tuhan kepada anak cucu! Mazmur 78 panjang, tapi penuh kisah untuk diwariskan.|👨‍👩‍👧 Tell the next generation what the Lord has done! Psalm 78 is long, but full of stories to pass on.
+0807|🍯 Dengan madu dari gunung batu Tuhan ingin mengenyangkan umat-Nya. Mazmur 81 manis sekali hari ini.|🍯 God longs to satisfy His people with honey from the rock. Psalm 81 is extra sweet today.
+0808|💞 Maut, hidup, malaikat, kuasa: tidak ada yang bisa memisahkan kita dari kasih Allah. Roma 8, baca pelan-pelan!|💞 Death, life, angels, powers: nothing can separate us from God's love. Romans 8, read it slowly!
+0809|🏺 Tanah liat tidak mengajari tukang periuknya. Roma 9 memang dalam, pegang tangan Tuhan dan baca yuk.|🏺 Clay doesn't tell the potter what to do. Romans 9 runs deep, so hold God's hand and read.
+0810|👟 Betapa indahnya kedatangan pembawa kabar baik! Langkahkan kakimu ke Roma 10 hari ini.|👟 How beautiful are the feet that bring good news! Step into Romans 10 today.
+0811|🧮 Ajarlah kami menghitung hari-hari kami, doa Musa di Mazmur 90. Hari ini dihitung, kalau kamu baca 😉|🧮 Teach us to number our days, prays Moses in Psalm 90. Today counts, if you read 😉
+0812|🌊 Alangkah dalamnya kekayaan dan hikmat Allah! Menyelam sebentar ke Roma 11 yuk.|🌊 Oh, the depth of God's riches and wisdom! Take a short dive into Romans 11.
+0813|🌊 Sungai-sungai bertepuk tangan dan gunung-gunung bersorak di Mazmur 98. Alam sudah memuji, giliranmu!|🌊 Rivers clap their hands and mountains sing in Psalm 98. Creation is praising already, your turn!
+0814|🦉 Seperti burung hantu di reruntuhan, begitu sepinya hati pemazmur. Kalau kamu sepi, Mazmur 102 menemanimu.|🦉 Like an owl among the ruins, the psalmist feels alone. If you're lonely, Psalm 102 keeps you company.
+0815|🦅 Masa mudamu dibarui seperti rajawali! Mazmur 103 mengajak: jangan lupakan segala kebaikan-Nya.|🦅 Your youth is renewed like the eagle's! Psalm 103 says: don't forget all His benefits.
+0816|🌈 Semoga Allah sumber pengharapan memenuhimu dengan sukacita dan damai. Kata Roma 15, khusus untuk hari ini.|🌈 May the God of hope fill you with joy and peace. That's Romans 15, just for today.
+0817|⚓ Para pelaut mabuk ombak, lalu Tuhan menenangkan badai dan menuntun ke pelabuhan. Berlabuhlah di Mazmur 107.|⚓ Sailors reeled in the waves, then God stilled the storm and led them to harbor. Drop anchor in Psalm 107.
+0818|👋 Paulus menyapa puluhan orang satu per satu dengan namanya. Roma tamat hari ini, sapa juga temanmu!|👋 Paul greets a long list of friends, each by name. Romans ends today, so say hi to a friend too!
+0819|🌇 Dari terbitnya sampai terbenamnya matahari, terpujilah nama Tuhan. Jam berapa pun, Mazmur 113 cocok!|🌇 From the rising of the sun to its setting, the Lord's name is praised. Psalm 113 fits any hour!
+0820|🤏 Mazmur 117 cuma dua ayat, pasal terpendek di Alkitab. Tidak ada alasan hari ini 😄|🤏 Psalm 117 has just two verses, the shortest chapter in the Bible. No excuses today 😄
+0821|🪴 Paulus menanam, Apolos menyiram, Allah yang memberi pertumbuhan. Siram pohonmu lewat 1 Korintus 3!|🪴 Paul planted, Apollos watered, God made it grow. Water your tree with 1 Corinthians 3!
+0822|🐝 Janji-Mu manis bagi langit-langitku, lebih dari madu. Mazmur 119 adalah pencuci mulut hari ini!|🐝 Your words are sweeter than honey to my mouth. Psalm 119 is today's dessert!
+0823|🪔 Firman-Mu itu pelita bagi kakiku dan terang bagi jalanku. Nyalakan Mazmur 119 sebelum melangkah.|🪔 Your word is a lamp to my feet and a light to my path. Switch it on before you set out.
+0824|⛰️ Aku melayangkan mataku ke gunung-gunung: dari mana pertolonganku? Jawabannya di Mazmur 121.|⛰️ I lift my eyes to the mountains: where does my help come from? The answer is in Psalm 121.
+0825|😢 Yang menabur dengan air mata akan menuai dengan sorak-sorai. Mazmur 126 untuk kamu yang sedang berjuang.|😢 Those who sow in tears will reap with songs of joy. Psalm 126 is for you if you're struggling.
+0826|👶 Tenang seperti anak kecil di pangkuan ibunya. Mazmur 131 cuma tiga ayat, tapi bikin adem.|👶 Calm like a small child with its mother. Psalm 131 is only three verses, and so soothing.
+0827|🫶 Sungguh baik dan indahnya kalau saudara hidup rukun! Kirim Mazmur 133 ke grup keluarga hari ini.|🫶 How good and pleasant when God's people live in unity! Send Psalm 133 to the family chat today.
+0828|💛 Mazmur 136 mengulang 26 kali: kasih setia-Nya untuk selama-lamanya. Mungkin karena kita sering lupa 😄|💛 Psalm 136 repeats it 26 times: His love endures forever. Maybe because we forget so often 😄
+0829|🧶 Engkau yang menenun aku dalam kandungan ibuku. Kamu karya tangan Tuhan, kata Mazmur 139.|🧶 You knit me together in my mother's womb. You are God's handiwork, says Psalm 139.
+0830|🕳️ Daud berdoa dari dalam gua di Mazmur 142. Dari kamar, kantor, atau angkot, doamu juga didengar.|🕳️ David prays from inside a cave in Psalm 142. From your room, office, or the bus, God hears you too.
+0831|⭐ Tuhan menentukan jumlah bintang dan menyebut nama semuanya. Mazmur 147: Ia juga membalut yang patah hati.|⭐ God counts the stars and calls each by name. Psalm 147: He also binds up the brokenhearted.
+0901|🎺 Biarlah segala yang bernafas memuji Tuhan! Masih bernafas? Berarti kamu diundang ke Mazmur 150 😄|🎺 Let everything that has breath praise the Lord! Still breathing? Then you're invited to Psalm 150 😄
+0902|🧩 Mata tidak bisa bilang ke tangan, "Aku tidak butuh kamu." Temukan tempatmu di 1 Korintus 12.|🧩 The eye can't tell the hand, "I don't need you." Find your place in 1 Corinthians 12.
+0903|❤️ Kasih itu sabar… tapi pohonmu sudah menunggu dari tadi 😄|❤️ Love is patient… but your tree has been waiting a while 😄
+0904|🐜 Hai pemalas, pergilah kepada semut! Amsal 6 agak menyentil, tapi sayang kamu 😄|🐜 Go to the ant, you sluggard! Proverbs 6 stings a little, but it loves you 😄
+0905|📢 Hikmat berseru di persimpangan jalan, mencari orang yang mau mendengar. Lambaikan tangan, buka Amsal 8!|📢 Wisdom calls out at the crossroads, looking for listeners. Wave back and open Proverbs 8!
+0906|🌅 Kristus bangkit dan menampakkan diri kepada lebih dari 500 orang sekaligus. Kabar terpenting, di 1 Korintus 15!|🌅 Christ rose and appeared to more than 500 people at once. The most important news, in 1 Corinthians 15!
+0907|🏆 Hai maut, di manakah sengatmu? Kemenangan sudah diumumkan di 1 Korintus 15.|🏆 Death, where is your sting? Victory is announced in 1 Corinthians 15.
+0908|🚶 Siapa bergaul dengan orang bijak menjadi bijak. Nongkrong dengan Amsal 13 hari ini yuk!|🚶 Walk with the wise and become wise. Let's hang out with Proverbs 13 today!
+0909|🧯 Jawaban yang lemah lembut meredakan marah. Baca Amsal 15 dulu sebelum membalas chat itu 😄|🧯 A gentle answer turns away anger. Read Proverbs 15 before you reply to that chat 😄
+0910|🌸 Kita adalah bau yang harum dari Kristus, kata 2 Korintus 2. Semprotkan Firman sebelum keluar rumah!|🌸 We are the fragrance of Christ, says 2 Corinthians 2. Put on some Word before you go out!
+0911|💌 Kamu adalah surat Kristus yang bisa dibaca semua orang. Isi tulisannya hari ini dari 2 Korintus 3.|💌 You are a letter from Christ that everyone can read. Let 2 Corinthians 3 fill the page today.
+0912|🏺 Harta mahal disimpan dalam bejana tanah liat: itu kita! Retak sedikit tidak apa-apa, baca 2 Korintus 4.|🏺 Treasure kept in jars of clay: that's us! A few cracks are fine, read 2 Corinthians 4.
+0913|🦋 Siapa di dalam Kristus adalah ciptaan baru. Yang lama sudah berlalu, halaman baru sudah menunggu.|🦋 Anyone in Christ is a new creation. The old has gone, and a new page is waiting.
+0914|⚔️ Besi menajamkan besi, manusia menajamkan sesamanya. Ajak satu teman membaca Amsal 27!|⚔️ Iron sharpens iron, and one person sharpens another. Invite a friend to read Proverbs 27!
+0915|🦁 Orang benar merasa aman seperti singa muda. Mengaumlah sedikit, lalu baca Amsal 28 😄|🦁 The righteous are as bold as a lion. Give a little roar, then read Proverbs 28 😄
+0916|👩 Istri yang cakap lebih berharga dari permata. Amsal tamat hari ini, hormat untuk para ibu!|👩 A capable wife is worth more than jewels. Proverbs ends today, here's to all the moms!
+0917|⌚ Untuk segala sesuatu ada waktunya. Ada waktu rebahan, ada waktu baca. Sekarang waktu baca 😄|⌚ There is a time for everything. A time to lounge, a time to read. Now is the time to read 😄
+0918|🪢 Tali tiga lembar tidak mudah diputuskan. Pengkhotbah 4 untuk kamu dan orang-orang terdekatmu.|🪢 A cord of three strands is not easily broken. Ecclesiastes 4 is for you and those close to you.
+0919|🍞 Makanlah rotimu dengan sukaria! Pengkhotbah 9 mengajak menikmati hari ini sebagai pemberian Tuhan.|🍞 Eat your bread with joy! Ecclesiastes 9 invites you to enjoy today as God's gift.
+0920|🎓 Ingatlah Penciptamu pada masa mudamu. Muda umur atau muda semangat, Pengkhotbah tamat hari ini!|🎓 Remember your Creator while you're young. Young in age or young at heart, Ecclesiastes ends today!
+0921|🦊 Tangkaplah rubah-rubah kecil yang merusak kebun anggur! Gangguan kecil hari ini apa? Lihat Kidung Agung 2.|🦊 Catch the little foxes that ruin the vineyards! What's your small distraction today? See Song of Songs 2.
+0922|🚪 Kekasih mengetuk pintu, tapi yang di dalam kelamaan berpikir. Jangan kelamaan, buka bacaanmu 😄|🚪 The beloved knocks, but the one inside takes too long. Don't take too long, open your reading 😄
+0923|🔥 Air yang banyak tak dapat memadamkan cinta. Kidung Agung tamat hari ini dengan nyala yang besar.|🔥 Many waters cannot quench love. Song of Songs ends today with a great flame.
+0924|🌾 Pedang ditempa jadi mata bajak. Mimpi damai Yesaya 2 dimulai dari hati yang mau diajar.|🌾 Swords are beaten into plowshares. Isaiah 2's dream of peace starts with a teachable heart.
+0925|🙋 "Siapa yang akan Kuutus?" Yesaya menjawab, "Ini aku, utuslah aku!" Angkat tanganmu hari ini.|🙋 "Whom shall I send?" Isaiah answers, "Here I am, send me!" Raise your hand today.
+0926|👶 Seorang anak telah lahir untuk kita: Penasihat Ajaib, Raja Damai! Natal datang lebih awal di Yesaya 9.|👶 A child is born to us: Wonderful Counselor, Prince of Peace! Christmas comes early in Isaiah 9.
+0927|🍓 Kasih, sukacita, damai sejahtera, kesabaran… buah Roh sudah matang di Galatia 5. Petik yuk!|🍓 Love, joy, peace, patience… the fruit of the Spirit is ripe in Galatians 5. Come pick some!
+0928|🚜 Jangan jemu berbuat baik, musim menuai pasti datang. Galatia 6 menyemangatimu hari ini.|🚜 Don't grow weary of doing good, harvest time will come. Galatians 6 cheers you on today.
+0929|🛶 Yesaya 18 membawa kita sampai ke Etiopia, dan Efesus 1 ke segala berkat rohani di surga. Berangkat!|🛶 Isaiah 18 takes us as far as Cush, and Ephesians 1 to every spiritual blessing in heaven. Off we go!
+0930|🌃 "Hai pengawal, masih lama malam ini?" Pagi pasti datang. Jaga dirimu dengan Yesaya 21.|🌃 "Watchman, how much is left of the night?" Morning is coming. Keep watch with Isaiah 21.
+1001|📐 Berapa lebar, panjang, tinggi, dan dalamnya kasih Kristus? Bawa meteranmu ke Efesus 3 😄|📐 How wide, long, high, and deep is the love of Christ? Bring a tape measure to Ephesians 3 😄
+1002|🌅 Jangan sampai matahari terbenam sebelum marahmu padam. Efesus 4 membantumu tidur nyenyak malam ini.|🌅 Don't let the sun go down on your anger. Ephesians 4 will help you sleep well tonight.
+1003|🧱 Tuhan meletakkan batu penjuru yang mahal di Sion. Bangun harimu di atas Yesaya 28.|🧱 God lays a precious cornerstone in Zion. Build your day on Isaiah 28.
+1004|🛡️ Ketopong, perisai, pedang Roh… jangan keluar rumah tanpa perlengkapan Efesus 6!|🛡️ Helmet, shield, sword of the Spirit… don't leave home without the armor of Ephesians 6!
+1005|🏗️ Ia yang memulai pekerjaan baik di antaramu akan meneruskannya sampai akhir. Kamu sedang dikerjakan!|🏗️ He who began a good work in you will carry it on to the end. You're a work in progress!
+1006|🏵️ Padang gurun akan bersorak dan berbunga, kata Yesaya 35. Hari yang kering pun bisa mekar.|🏵️ The desert will rejoice and blossom, says Isaiah 35. Even a dry day can bloom.
+1007|🎯 Lupakan yang di belakang, kejar yang di depan! Kemarin bolong? Lanjut saja, kata Filipi 3.|🎯 Forget what is behind, press on to what is ahead! Missed yesterday? Just keep going, says Philippians 3.
+1008|🦅 Hari ini tentang terbang seperti rajawali. Lepas landas dari bacaan dulu yuk!|🦅 Today is about soaring like an eagle. Take off with the reading first!
+1009|🤝 "Jangan takut, sebab Aku menyertai engkau." Yesaya 41 memegang tanganmu hari ini.|🤝 "Do not fear, for I am with you." Isaiah 41 holds your hand today.
+1010|🏞️ Kalau menyeberang air, kamu tidak akan dihanyutkan. Tuhan memanggilmu dengan namamu di Yesaya 43.|🏞️ When you pass through the waters, they won't sweep you away. God calls you by name in Isaiah 43.
+1011|👕 Sudah pilih baju hari ini? Kolose 3 menyarankan belas kasihan, kesabaran, dan kasih sebagai pengikatnya.|👕 Picked your outfit yet? Colossians 3 suggests compassion and patience, with love to tie it all together.
+1012|✋ Namamu terlukis di telapak tangan Tuhan. Ia tidak lupa padamu, kata Yesaya 49. Kamu ingat Dia juga, kan?|✋ You are engraved on the palms of God's hands. Isaiah 49 says He won't forget you. You'll remember Him too, right?
+1013|👂 Setiap pagi Tuhan mempertajam pendengaran hamba-Nya. Pasang telinga untuk Yesaya 50 yuk.|👂 Morning by morning the Lord wakens His servant's ear. Tune in to Isaiah 50.
+1014|🛒 Hai semua orang yang haus, marilah, beli tanpa uang! Promo terbaik ada di Yesaya 55.|🛒 Come, all you who are thirsty, buy without money! The best deal ever is in Isaiah 55.
+1015|🥪 Puasa yang Tuhan suka: membagi roti dengan orang lapar. Yesaya 58 siap mengubah harimu.|🥪 The fast God loves: sharing bread with the hungry. Isaiah 58 is ready to change your day.
+1016|🌞 Bangkitlah, menjadi teranglah! Yesaya 60 lebih ampuh dari alarm pagi.|🌞 Arise, shine! Isaiah 60 works better than a morning alarm.
+1017|🔁 Bersukacita senantiasa, tetap berdoa, mengucap syukur dalam segala hal. Tiga misi dari 1 Tesalonika 5!|🔁 Rejoice always, keep praying, give thanks in everything. Three missions from 1 Thessalonians 5!
+1018|🌏 Langit baru dan bumi baru! 66 pasal Yesaya tamat hari ini, kamu luar biasa.|🌏 New heavens and a new earth! All 66 chapters of Isaiah end today, you're amazing.
+1019|🧑 "Aku ini masih muda," kata Yeremia. Tuhan menjawab: jangan katakan begitu. Mulai kitab baru hari ini!|🧑 "I am too young," says Jeremiah. Don't say that, God replies. A new book starts today!
+1020|🚜 Bukalah tanah baru, jangan menabur di tempat duri tumbuh. Gemburkan hati dengan Yeremia 4.|🚜 Break up your unplowed ground, don't sow among thorns. Loosen the soil of your heart with Jeremiah 4.
+1021|🛤️ Tanyakan jalan-jalan yang dahulu kala, tempuhlah, dan jiwamu tenang. Petunjuk arahnya di Yeremia 6.|🛤️ Ask for the ancient paths, walk in them, and find rest. Directions are in Jeremiah 6.
+1022|🕊️ Burung ranggung saja tahu musimnya. Kamu juga tahu kan, ini musim membaca Yeremia 8? 😄|🕊️ Even the stork knows its season. You know it's Jeremiah 8 season, right? 😄
+1023|🥒 Berhala itu seperti orang-orangan di kebun mentimun: tidak bisa bicara. Allah yang hidup berbicara hari ini!|🥒 Idols are like scarecrows in a cucumber field: they can't speak. The living God speaks today!
+1024|🏋️ Latihan badan ada gunanya, latihan ibadah berguna dalam segala hal. Angkat 1 Timotius 4 hari ini!|🏋️ Physical training has some value, godliness has value in everything. Lift 1 Timothy 4 today!
+1025|😋 "Aku menikmati perkataan-Mu," kata Yeremia, dan itu jadi kegirangan hatinya. Selamat makan, Yeremia 15!|😋 Jeremiah ate up God's words, and they became his heart's delight. Enjoy your meal, Jeremiah 15!
+1026|🎨 Bejana yang rusak dibentuk lagi oleh tukang periuk jadi bejana lain. Mampir ke bengkelnya di Yeremia 18.|🎨 The potter took the spoiled pot and shaped it into another. Visit his workshop in Jeremiah 18.
+1027|🌋 Firman itu seperti api dalam tulang Yeremia, tidak bisa ditahan. Kobarkan juga karuniamu, kata 2 Timotius 1.|🌋 God's word was like fire in Jeremiah's bones, he couldn't hold it in. Fan your gift into flame, says 2 Timothy 1.
+1028|🧺 Dua keranjang ara: satu sangat baik, satu sangat buruk. Pilih yang segar hari ini di Yeremia 24.|🧺 Two baskets of figs: one very good, one very bad. Pick the fresh one today in Jeremiah 24.
+1029|📚 Segala tulisan yang diilhamkan Allah bermanfaat, termasuk pasal yang sulit. Dasarnya ada di 2 Timotius 3!|📚 All Scripture is God-breathed and useful, hard chapters included. The reason is in 2 Timothy 3!
+1030|🏅 "Aku telah mencapai garis akhir, aku telah memelihara iman." Paulus finis, kamu tinggal dua bulan lagi!|🏅 "I have finished the race, I have kept the faith." Paul made it, and you have two months to go!
+1031|💌 Rancangan Tuhan adalah damai sejahtera dan hari depan penuh harapan. Surat itu ada di Yeremia 29.|💌 God's plans are for peace, a future, and hope. That letter is in Jeremiah 29.
+1101|🏞️ Kota sedang dikepung, Yeremia malah membeli ladang! Itulah harapan. Baca Yeremia 32 hari ini.|🏞️ The city was under siege and Jeremiah bought a field! That's hope. Read Jeremiah 32 today.
+1102|📞 Berserulah kepada-Ku, maka Aku akan menjawab. Nomor darurat surga: Yeremia 33:3 😄|📞 Call to Me and I will answer. Heaven's emergency number: Jeremiah 33:3 😄
+1103|✍️ Raja membakar gulungan kitab, Yeremia menulisnya lagi lebih panjang. Firman Tuhan tidak bisa dipadamkan!|✍️ The king burned the scroll, so Jeremiah had it written again, even longer. God's word can't be put out!
+1104|🪢 Ebed-Melekh menarik Yeremia dari sumur dengan tali dan kain bekas. Siapa yang bisa kamu angkat hari ini?|🪢 Ebed-Melech pulled Jeremiah out of the well with ropes and old rags. Who can you lift up today?
+1105|🛶 Hati-hati hanyut pelan-pelan, kata Ibrani 2. Pegang dayungmu: baca hari ini.|🛶 Careful not to drift away, says Hebrews 2. Grab your oar: read today.
+1106|📣 Nasihatilah seorang akan yang lain setiap hari, selama masih "hari ini". Ibrani 3, dibaca hari ini juga!|📣 Encourage one another daily, as long as it is called "today". Hebrews 3, best read today!
+1107|🗡️ Firman Allah hidup, kuat, dan lebih tajam dari pedang bermata dua. Buka Ibrani 4 dengan hati-hati 😉|🗡️ God's word is living, active, and sharper than a two-edged sword. Handle Hebrews 4 with care 😉
+1108|🍼 Bayi minum susu, yang dewasa makan makanan keras. Naik kelas bersama Ibrani 5 yuk!|🍼 Babies drink milk, the mature eat solid food. Move up a level with Hebrews 5!
+1109|⚓ Pengharapan itu sauh yang kuat bagi jiwa. Yeremia, kitab yang panjang itu, tamat hari ini. Hebat!|⚓ Hope is a firm anchor for the soul. Jeremiah, that long book, ends today. Great job!
+1110|💧 Curahkan isi hatimu seperti air di hadapan Tuhan. Ratapan 2 mengizinkanmu sedih dengan jujur.|💧 Pour out your heart like water before the Lord. Lamentations 2 lets you be honestly sad.
+1111|🌤️ Rahmat Tuhan selalu baru tiap pagi, besar kesetiaan-Nya! Ambil jatah hari ini di Ratapan 3.|🌤️ God's mercies are new every morning, great is His faithfulness! Collect today's share in Lamentations 3.
+1112|📜 Yehezkiel disuruh memakan gulungan kitab, dan rasanya manis seperti madu! Cicipi Yehezkiel 3.|📜 Ezekiel was told to eat a scroll, and it tasted sweet as honey! Have a taste of Ezekiel 3.
+1113|🧱 Yehezkiel menggambar Yerusalem di atas batu bata lalu memperagakan pengepungannya. Nabi yang kreatif!|🧱 Ezekiel drew Jerusalem on a brick and acted out its siege. What a creative prophet!
+1114|👯 Jangan menjauhkan diri dari pertemuan ibadah, saling semangatilah. Ibrani 10 titip salam untuk komselmu.|👯 Don't give up meeting together, cheer each other on. Hebrews 10 sends greetings to your small group.
+1115|💗 Hati yang keras diganti dengan hati yang taat. Operasi terbaik ada di Yehezkiel 11, tanpa antre.|💗 A heart of stone swapped for a heart of flesh. The best surgery is in Ezekiel 11, no waiting list.
+1116|🏃 Musa, Rahab, Gideon, Daud… daftar pahlawan iman berlanjut hari ini. Ada tempat untuk namamu!|🏃 Moses, Rahab, Gideon, David… the list of faith heroes goes on today. There's room for your name!
+1117|🏟️ Saksi sebanyak awan menonton perlombaanmu. Tanggalkan beban, pakai Ibrani 12, lari!|🏟️ A great cloud of witnesses is around you. Drop the weights, lace up Hebrews 12, and run!
+1118|👼 Ada orang yang menjamu malaikat tanpa menyadarinya. Siapa tamumu hari ini? Cek Ibrani 13.|👼 Some people have hosted angels without knowing it. Who is your guest today? Check Hebrews 13.
+1119|🪞 Jangan seperti orang yang bercermin lalu lupa wajahnya. Baca Yakobus 1, lalu lakukan satu hal!|🪞 Don't be like someone who looks in a mirror and forgets their face. Read James 1, then do one thing!
+1120|🛠️ Iman tanpa perbuatan adalah mati. Yakobus 2 pendek, tapi langsung menyuruhmu bergerak 😄|🛠️ Faith without deeds is dead. James 2 is short, but it gets you moving 😄
+1121|👅 Lidah itu kecil, tapi bisa seperti api yang membakar hutan. Sebelum mengomel, baca Yakobus 3 dulu 😄|👅 The tongue is small, but it can set a forest on fire. Before you grumble, read James 3 😄
+1122|🌫️ Hidup seperti uap yang sebentar saja kelihatan. Gunakan beberapa menit hari ini untuk mendekat kepada Allah.|🌫️ Life is a mist that appears for a little while. Use a few minutes of it today to draw near to God.
+1123|🌧️ Petani sabar menunggu hujan, dan Elia berdoa sampai hujan turun. Belajar sabar di Yakobus 5.|🌧️ The farmer waits for rain, and Elijah prayed until it came. Learn patience in James 5.
+1124|💎 Imanmu lebih berharga dari emas yang diuji dalam api. 1 Petrus 1 menyimpan warisan yang tidak bisa layu.|💎 Your faith is worth more than gold tested by fire. 1 Peter 1 holds an inheritance that never fades.
+1125|🐏 Tuhan sendiri mencari domba yang hilang dan membalut yang luka. Yehezkiel 34 sedang mencarimu.|🐏 God Himself seeks the lost sheep and binds up the injured. Ezekiel 34 is looking for you.
+1126|🦴 Tulang-tulang kering hidup lagi! Semangat bacamu juga bisa segar lagi.|🦴 Dry bones come alive! Your reading spirit can come alive again too.
+1127|🎨 Layanilah seorang akan yang lain dengan karunia yang kamu terima. Apa karuniamu? Cari tahu di 1 Petrus 4.|🎨 Use the gift you've received to serve one another. What's yours? Think it over with 1 Peter 4.
+1128|🎈 Serahkan segala kekhawatiranmu kepada-Nya, sebab Ia memelihara kamu. Lepaskan satu di 1 Petrus 5.|🎈 Cast all your worries on Him, because He cares for you. Let go of one in 1 Peter 5.
+1129|🪜 Iman ditambah kebajikan, ditambah pengetahuan, ditambah ketekunan… Resep bertumbuh ada di 2 Petrus 1.|🪜 Faith plus goodness, plus knowledge, plus perseverance… The growth recipe is in 2 Peter 1.
+1130|🌅 Kemuliaan Tuhan kembali dari timur, suaranya seperti air terjun. Tutup November dengan Yehezkiel 43!|🌅 God's glory returns from the east, with a sound like rushing waters. Close November with Ezekiel 43!
+1201|⏱️ Bagi Tuhan satu hari seperti seribu tahun. Bagi kita, satu hari cukup untuk 2 Petrus 3 😄|⏱️ To the Lord one day is like a thousand years. For us, one day is enough for 2 Peter 3 😄
+1202|🏊 Air dari Bait Allah naik dari pergelangan kaki, lutut, pinggang, sampai harus berenang. Masuk lebih dalam yuk!|🏊 The temple river rises from ankle to knee to waist, until you have to swim. Let's go deeper!
+1203|🥗 Sepuluh hari makan sayur, Daniel malah terlihat lebih sehat! Diet Firman hari ini: Daniel 1.|🥗 Ten days of vegetables and Daniel looked healthier than the rest! Today's Word diet: Daniel 1.
+1204|🔥 Tiga orang dilempar ke perapian, tapi yang terlihat ada empat. Siapa yang keempat? Daniel 3!|🔥 Three men were thrown into the furnace, but four were seen. Who is the fourth? Daniel 3!
+1205|🦁 Daniel saja berani di gua singa, masa kamu takut buka Alkitab? 😄|🦁 Daniel was brave in the lions' den. Surely you can open your Bible! 😄
+1206|🐻 Singa bersayap, beruang, macan tutul berkepala empat… mimpi Daniel 7 luar biasa, tapi takhta Allah tetap kokoh.|🐻 A winged lion, a bear, a four-headed leopard… Daniel 7 is quite a dream, yet God's throne stands firm.
+1207|🙇 Selagi Daniel masih berdoa, jawabannya sudah dikirim. Lihat Daniel 9, lalu berdoalah juga.|🙇 While Daniel was still praying, the answer was on its way. See Daniel 9, then pray too.
+1208|🌟 Orang bijaksana akan bercahaya seperti bintang-bintang. Daniel tamat hari ini, kamu ikut bersinar!|🌟 The wise will shine like the stars. Daniel ends today, and you're shining too!
+1209|💍 Hosea menebus kembali istrinya yang pergi. Sebesar itu kasih Tuhan, dan kisahnya mulai hari ini.|💍 Hosea buys back the wife who left him. God's love is like that, and the story starts today.
+1210|👑 "Aku adalah Alfa dan Omega." Wahyu, kitab terakhir, dimulai hari ini. Finis sudah dekat!|👑 "I am the Alpha and the Omega." Revelation, the last book, starts today. The finish is near!
+1211|🥞 Efraim seperti roti yang tidak dibalik: gosong sebelah 😄 Jangan setengah matang, baca Hosea 7.|🥞 Ephraim is like a flat cake not turned over: burnt on one side 😄 Don't stay half-baked, read Hosea 7.
+1212|🚪 "Aku berdiri di muka pintu dan mengetok." Notifikasi ini hanya ketukan kecil, yang menunggu adalah Yesus.|🚪 "I stand at the door and knock." This notification is only a small tap, the One waiting is Jesus.
+1213|💐 Aku akan seperti embun bagi Israel, maka ia akan berbunga seperti bunga bakung. Hosea tamat dengan segar!|💐 "I will be like the dew to Israel, he will blossom like a lily." Hosea ends on a fresh note!
+1214|🦗 Tahun-tahun yang dimakan belalang akan dipulihkan Tuhan. Seluruh Yoel selesai dalam satu hari ini!|🦗 God will restore the years the locusts have eaten. The whole book of Joel, done in one day!
+1215|🦁 Singa telah mengaum, siapakah yang tidak takut? Amos, peternak dari Tekoa, mulai berbicara hari ini.|🦁 The lion has roared, who will not fear? Amos, a shepherd from Tekoa, starts speaking today.
+1216|🚿 Biarlah keadilan bergulung-gulung seperti air! Buka kerannya di Amos 5.|🚿 Let justice roll on like a river! Turn on the tap in Amos 5.
+1217|📏 Tuhan memegang tali sipat untuk melihat tembok mana yang miring. Luruskan hati bersama Amos 7.|📏 God holds a plumb line to see which wall is crooked. Straighten the heart with Amos 7.
+1218|🐋 Jangan kabur kayak Yunus ya, bacaan hari ini menunggumu!|🐋 Don't run away like Jonah, today's reading is waiting for you!
+1219|🐛 Seekor ulat kecil membuat Yunus ngambek soal pohon jarak 😄 Ada pelajaran besar di Yunus 4.|🐛 One small worm left Jonah sulking about his plant 😄 There's a big lesson in Jonah 4.
+1220|🕯️ Dua saksi dibangkitkan dalam Wahyu 11, dan kerajaan dunia menjadi milik Tuhan. Tinggal sebelas hari lagi!|🕯️ Two witnesses are raised in Revelation 11, and the world's kingdom becomes the Lord's. Just eleven days to go!
+1221|🌟 Betlehem, yang terkecil, dari situlah Sang Pemimpin datang. Mikha 5 pas sekali menjelang Natal!|🌟 Bethlehem, so small, and yet the Ruler comes from there. Micah 5 is perfect just before Christmas!
+1222|⚖️ Berlaku adil, mencintai kesetiaan, hidup rendah hati di hadapan Allah. Tiga hal dari Mikha 6 untuk hari ini.|⚖️ Act justly, love mercy, walk humbly with God. Three things from Micah 6 for today.
+1223|🏰 Tuhan itu baik, tempat pengungsian pada waktu kesusahan. Berteduhlah di Nahum 1.|🏰 The Lord is good, a refuge in times of trouble. Take shelter in Nahum 1.
+1224|🦌 Sekalipun pohon ara tidak berbunga, Habakuk tetap bersorak. Selamat malam Natal, baca Habakuk 3 yuk!|🦌 Though the fig tree does not blossom, Habakkuk still rejoices. Merry Christmas Eve, read Habakkuk 3!
+1225|🎄 Selamat Natal! Di Zefanya 3 Tuhan bersorak-sorak karena engkau. Kamu sukacita-Nya hari ini.|🎄 Merry Christmas! In Zephaniah 3 God rejoices over you with singing. You are His joy today.
+1226|🪵 Naik ke gunung, bawa kayu, bangun rumah Tuhan! Hagai cuma dua pasal, libur Natal pun sempat.|🪵 Go up the mountain, bring timber, build the Lord's house! Haggai is two chapters, easy even on holiday.
+1227|🕊️ Bukan dengan kekuatan, melainkan dengan Roh-Ku. Hampir finis, dan Zakharia 4 memberimu tenaga.|🕊️ Not by might, but by My Spirit. Almost there, and Zechariah 4 gives you strength.
+1228|💒 Undangan perjamuan kawin Anak Domba sudah disebar di Wahyu 19. Berbahagialah yang diundang!|💒 The wedding supper of the Lamb is announced in Revelation 19. Blessed are those invited!
+1229|🫏 Lihat, rajamu datang, lemah lembut dan naik keledai! Zakharia 9 menuliskannya berabad-abad sebelumnya.|🫏 See, your king comes, gentle and riding on a donkey! Zechariah 9 wrote it centuries before.
+1230|💎 Ia akan menghapus segala air mata. Langit baru dan Yerusalem baru menantimu di Wahyu 21, tinggal besok!|💎 He will wipe away every tear. The new heaven and new Jerusalem await in Revelation 21, just one more day!
+1231|🏁 Hari terakhir! Wahyu 22 dan Maleakhi 4 menutup seluruh Alkitab. Selamat, kamu sampai di garis finis!|🏁 Last day! Revelation 22 and Malachi 4 complete the whole Bible. Congratulations, you've reached the finish line!
