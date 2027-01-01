@@ -2525,13 +2525,17 @@ input,textarea,select{border:2px solid var(--g)!important}
 .wlCard.now{transition:opacity .25s ease,transform .25s ease}
 .wlc .hbBg.noAdg{background:linear-gradient(#bfe3f5,#f8e7c8 70%,#cfe8b8)}.nyc .hbBg.noAdg{background:linear-gradient(#20294f,#f0b98a 75%,#9fcf8a)}
 .nySkip{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;text-align:center;color:#fff;font:600 12.5px/1.4 Figtree,system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.5);opacity:.85;pointer-events:none}
-/* daftar anggota baru di lembar Kebun */
-.wlNew{border:1px solid var(--line,#ece4d8);border-radius:16px;padding:10px 12px;margin:10px 0;background:var(--card,#fff)}
-.wlNew>b{display:block;font-size:14px;margin-bottom:4px}
-.wlRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line,#ece4d8)}.wlRow:first-of-type{border-top:0}
-.wlRow div{flex:1 1 160px;min-width:0;font-size:13.5px;overflow-wrap:anywhere}.wlRow small{display:block;color:var(--mut,#7d746b);font-size:12px}
-.wlRow button{border:1px solid var(--line,#ece4d8);background:var(--card,#fff);color:inherit;border-radius:999px;min-height:34px;padding:0 11px;font:600 12.5px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
-.wlRow button:disabled{opacity:.6;cursor:default}
+/* v204: kartu ringkas "anggota baru" di lembar Kebun. Kelas pml/pmr/pbtn dipakai supaya semua gaya tampilan ikut dengan sendirinya. */
+.wlNew{overflow:hidden}.wlNew button.pmr{appearance:none}.wlNew .pmr{min-height:52px;padding:8px}.wlNew div.pmr:hover{background:none}
+.wlHd .wlAvs{display:flex;flex:none}.wlAvs .pav{width:32px;height:32px;font-size:13px;box-shadow:0 0 0 2px var(--card)}.wlAvs .pav+.pav{margin-left:-10px}
+.wlNew .pmr b{min-width:0}.wlHd b,.wlHd small{white-space:normal!important}.wlCv{flex:none;color:var(--mute);transition:transform .15s}.wlHd[aria-expanded=true] .wlCv{transform:rotate(180deg)}
+.wlAct{display:flex;flex-wrap:wrap;gap:8px;padding:2px 8px 10px}.wlAct .pbtn{flex:1 1 auto}
+.wlRws{border-top:1px solid var(--line)}.wlRws .pav{width:34px;height:34px;font-size:14px}.wlRws .pmr{gap:8px}
+.wlNm{display:flex;align-items:center;min-width:0}.wlNm role-t{flex:none}.wlNew .pbtn.wlS{flex:none;min-height:40px;padding:0 12px;font-size:13px}.wlOk{flex:none;min-width:22px;text-align:center;font-weight:700;font-size:17px;color:light-dark(#2e7041,#9fd6ab)}
+.wlNew .pbtn.wlPl{flex:none;width:40px;min-height:40px;padding:0!important;justify-content:center!important}
+.wlMr{display:block;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--wine);font:600 14px Figtree,sans-serif;cursor:pointer}
+.wlHx{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.wlCv{transition:none}}
 @media (prefers-reduced-motion:reduce){.hbr *,.wlc *{transition:none!important;animation:none!important}.hbBr{display:none}}
 </style>
 <style id="v148css">/* v148: Peta Perjalanan (peta-2027.json). Warna ikut tema: laut, darat, dan aksen dari variabel tema. */
@@ -4624,7 +4628,7 @@ const IPEN='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" f
 const IZM='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
 const stepI=(n,dead)=>dead?-1:n>=240?5:n>=100?4:n>=30?3:n>=7?2:n>=1?1:0;
 const stepper=(n,dead)=>{const k=stepI(n,dead);return`<div class="pstep" aria-hidden="true">${P().steps.map((s,i)=>`<div class="${i===k?"on":""}"><i></i>${esc(s)}</div>`).join("")}</div>`};
-const avc=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))|0;return"a"+(Math.abs(h)%4)};
+const avc=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))|0;return"a"+(Math.abs(h)%4)};window.avCls=avc;
 const ini=s=>(String(s||"?").trim()[0]||"?").toUpperCase();
 const rohBlock=(n,dead,k)=>{const x=P();const nx=!dead&&k<9?(k+1)*40-n:0;return`<section class="pfq"><div class="ph2"><h4>${esc(x.roh)}</h4><span>${esc(x.of9(k))} · <a href="${passUrl("GAL 5:22-23")}" target="_blank" rel="noopener">Gal 5:22–23</a></span></div><p>${esc(dead?x.rohDead:k<9?x.rohIn(ROH[k][I()?0:1],nx):x.rohAll)}</p><div class="prg">${ROH.map((r,i)=>`<span class="${i<k?"on":""}">${i<k?r[2]+" ":""}${esc(I()?r[0]:r[1])}</span>`).join("")}</div></section>`};
 const albumBlock=(fr,mk,title,play)=>{const x=P(),M=ALM();return`<section class="psec"><div class="palh"><h4>${esc(title)}</h4><span>${esc(x.albumS)}</span></div><div class="palb">${fr.map((f,i)=>`<div>${f?mk(f,i):`<span class="ph"></span>`}${M[i]}</div>`).join("")}</div>${play&&fr.some(Boolean)?`<div class="pact"><button class="pbtn" id="alPlay">▶ ${esc(x.play)}</button></div>`:""}</section>`};
@@ -5978,7 +5982,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v203";
+window.APPV="v204";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6843,7 +6847,7 @@ const HX={id:{t:"Ayat Penghibur",entryS:"Bagaimana perasaanmu sekarang?",q:"Baga
   msgDef:"Senang sekali kamu bergabung. Pohonmu sudah ditanam di kebun kita. Yuk mulai dari bacaan hari ini!",wave:n=>"👋 Sapa "+n,waved:"👋 Sudah menyapa",read:"📖 Mulai membaca",
   wavers:(l,n)=>"👋 "+l+" menyapa "+n,wYou:"kamu",noWave:n=>"Belum ada yang menyapa "+n+". Jadilah yang pertama!",noWaveMe:"Teman-teman kelompok bisa menyapamu di sini.",you:"Kamu",
   edit:"✏️ Atur pesan sambutan",edT:"✏️ Atur pesan sambutan",edS:"Tampil di kartu sambutan anggota baru dan sambutan Tahun Baru. Hanya admin yang bisa mengubahnya.",edN:"Nama yang tampil",edF:"Foto",fG:"Pakai foto akun Google",fC:"Ganti foto",fN:"Tanpa foto",fErr:"Foto tidak bisa dibaca. Coba gambar lain.",edB:"Sebutan",edBP:"misalnya: pemimpin Kebun komsel",sbDef:"pemimpin Kebun komsel",edO:"Ayat lain (tulis sendiri)",edRf:"Referensi ayat",edM:"Pesan dari pemimpin",edR:"Ayat sambutan",edV:"Teks ayat",lgI:"Indonesia",lgE:"Inggris",edL:"Anggota melihat pesan sesuai bahasa aplikasinya. Bagian yang dikosongkan memakai teks bawaan.",saveB:"Simpan",reset:"Kembali ke bawaan",
-  newList:"🌱 Anggota baru",joined:d=>"bergabung "+d,replay:"▶ Sambutan",rulesOff:"Sapaan belum bisa dikirim. Pengelola perlu memperbarui aturan Firestore."},
+  nwN:n=>"🌱 "+n+" anggota baru",nwG:n=>n+" belum kamu sapa",nwAll:"Semua sudah kamu sapa ✓",nwB:n=>"👋 Sapa semua ("+n+")",nwV:"Lihat",nwW:"👋 Sapa",nwD:"kamu sudah menyapa",nwM:n=>"Lihat "+n+" lainnya",nwT:n=>"Kamu menyapa "+n+" anggota baru",joined:d=>"bergabung "+d,replay:"Putar sambutan",rulesOff:"Sapaan belum bisa dikirim. Pengelola perlu memperbarui aturan Firestore."},
  en:{t:"Comfort Verses",entryS:"How are you feeling right now?",q:"How are you feeling right now?",qs:"12 feelings, 12 verses each.",back:"← Choose again",close:"Close",
   in:"Breathe in…",out:"…breathe out slowly",when:f=>"When you feel "+f.toLowerCase(),nth:(i,n)=>"Verse "+i+" of "+n,prev:"Previous verse",next:"Next verse",rnd:"🔀 Shuffle",
   save:"♡ Save",saved:"♥ Saved",pray:"🙏 Ask for prayer",share:"↗ Share",prayTx:f=>"Please pray for me. I am feeling "+f.toLowerCase()+".",
@@ -6854,7 +6858,7 @@ const HX={id:{t:"Ayat Penghibur",entryS:"Bagaimana perasaanmu sekarang?",q:"Baga
   msgDef:"We're so glad you joined. Your tree is already planted in our garden. Start with today's reading!",wave:n=>"👋 Wave to "+n,waved:"👋 Waved",read:"📖 Start reading",
   wavers:(l,n)=>"👋 "+l+" waved to "+n,wYou:"you",noWave:n=>"No one has waved to "+n+" yet. Be the first!",noWaveMe:"Your group friends can wave to you here.",you:"You",
   edit:"✏️ Edit welcome message",edT:"✏️ Edit welcome message",edS:"Shown on the new member welcome and the New Year welcome. Only the admin can change it.",edN:"Display name",edF:"Photo",fG:"Use Google account photo",fC:"Change photo",fN:"No photo",fErr:"Couldn't read that photo. Try another image.",edB:"Title",edBP:"for example: group garden leader",sbDef:"group garden leader",edO:"Other verse (type it)",edRf:"Verse reference",edM:"Message from the leader",edR:"Welcome verse",edV:"Verse text",lgI:"Indonesian",lgE:"English",edL:"Members see the message in their app language. Anything left empty uses the default text.",saveB:"Save",reset:"Back to default",
-  newList:"🌱 New members",joined:d=>"joined "+d,replay:"▶ Welcome",rulesOff:"Waves can't be sent yet. The admin needs to update the Firestore rules."}};
+  nwN:n=>"🌱 "+n+" new member"+(n===1?"":"s"),nwG:n=>n+" not greeted yet",nwAll:"You've greeted everyone ✓",nwB:n=>"👋 Wave to all ("+n+")",nwV:"View",nwW:"👋 Wave",nwD:"you waved",nwM:n=>"View "+n+" more",nwT:n=>"You waved to "+n+" new member"+(n===1?"":"s"),joined:d=>"joined "+d,replay:"Play welcome",rulesOff:"Waves can't be sent yet. The admin needs to update the Firestore rules."}};
 const HT=()=>HX[I()?"id":"en"];
 const SL=(s,n)=>typeof s==="string"?s.slice(0,n):"";
 const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6994,7 +6998,7 @@ window.prioHold=function(fn){if(!me||!(HOLD||$("wlc")||$("nyc")))return false;if
 let wMo=null;function wWatch(){if(wMo)return;let t=0;const go=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;if(!busyW()){if(HOLD||PQ.length)kick();if(!HOLD&&PQ.length)release()}})};
  wMo=new MutationObserver(go);wMo.observe(D.body,{childList:true});const ov=$("ov");if(ov)wMo.observe(ov,{attributes:true,attributeFilter:["hidden"]})}
 D.addEventListener("visibilitychange",()=>{if(!D.hidden&&me)kick()});
-const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
+const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){NWO=NWA=false;newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
 const GARDEN={latar:"taman",props:["pohon","pohon","bunga","pohon"],efek:["burung"],waktu:"pagi"};
 let W=null;
 /* v161: tombol ID/EN di kartu sambutan (kartu menutupi tombol bahasa di header). Klik ditangani listener [data-lang] utama, lalu kartu yang terbuka digambar ulang. */
@@ -7106,15 +7110,32 @@ let SBN="",SBW=false;function syncLead(){if(SBW||!me||!db||!(typeof owner!=="und
  if(namaAuto()&&sbUid()===me&&NICKOK===me&&nick[me]&&s.nama!==nick[me]&&SBN!==nick[me]){SBN=nick[me];db.doc(`groups/${GID}`).set({sambutan:{nama:nick[me],namaG:true}},{merge:true}).catch(()=>{SBN=""})}
  if(s.fotoG&&ph&&s.foto!==ph){SBW=true;db.doc(`groups/${GID}`).set({sambutan:{foto:ph}},{merge:true}).catch(()=>{SBW=false})}}
 {const _da=drawAdmin;drawAdmin=function(){const r=_da.apply(this,arguments);try{syncLead()}catch(e){}return r}}
-/* daftar anggota baru (14 hari) di lembar Kebun: siapa yang sudah menyapa, tombol Sapa, putar ulang sambutan */
-function newList(){const sh=$("ov").querySelector(".sh");if(!sh||!me)return;const x=HT(),now=Date.now();
- const l=Object.keys(MEM).filter(u=>MEM[u].baru&&now-MEM[u].joinedAt<14*864e5).sort((a,b)=>MEM[b].joinedAt-MEM[a].joinedAt).slice(0,5);
- let box=sh.querySelector(".wlNew");if(!l.length){if(box)box.remove();return}
- const h=`<b>${esc(x.newList)}</b>`+l.map(u=>{const m=MEM[u],self=u===me,waved=m.welcomedBy.includes(me);return`<div class="wlRow"><div>${esc(self?x.you+" ("+memName(u)+")":memName(u))}${roleT(u)}<small>${esc(x.joined(fmtD(m.joinedAt)))} · ${waveLine(u)}</small></div>${self?"":`<button type="button" data-wlw="${esc(u)}" ${waved?"disabled":""}>${esc(waved?x.waved:"👋 "+(I()?"Sapa":"Wave"))}</button>`}<button type="button" data-wlr="${esc(u)}">${esc(x.replay)}</button></div>`}).join("");
- if(!box){box=D.createElement("div");box.className="wlNew";const pic=sh.querySelector(".kbsv,.a7g,.kbg2,svg");const at=pic&&pic.closest(".sh>*");if(at&&at.parentNode===sh)at.after(box);else{const h3=sh.querySelector("h3,h2");(h3&&h3.parentNode===sh?h3:sh.firstElementChild).after(box)}}
- if(box.innerHTML!==h)box.innerHTML=h}
-D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr)}});
-function refreshOpen(){try{if(window.nyRefresh)window.nyRefresh()}catch(e){}try{if(W)drawCard();const sh=$("ov").querySelector(".sh .wlNew");if(sh)newList()}catch(e){}}
+/* v204 kartu ringkas "anggota baru" di lembar Kebun (bergabung ≤ 7 hari), dipasang sesudah tiga kotak angka (.pbx). Tertutup di awal; semua sudah disapa = satu baris dengan ×.
+   Saya sendiri (kalau anggota baru) tidak dihitung dan tidak disapa, hanya tampil sebagai baris "Kamu" di daftar. alkitabNewHide = joinedAt terbaru saat × diketuk. */
+let NWO=false,NWA=false,NWB=false;
+const isNewM=u=>MEM[u].baru&&Date.now()-MEM[u].joinedAt<7*864e5,wvd=u=>MEM[u].welcomedBy.includes(me);
+const newOnes=()=>Object.keys(MEM).filter(u=>u!==me&&isNewM(u)).sort((a,b)=>wvd(a)-wvd(b)||MEM[b].joinedAt-MEM[a].joinedAt);
+const newTop=l=>Math.max(...l.map(u=>MEM[u].joinedAt));
+function newList(){const sh=$("ov").querySelector(".sh"),at=sh&&sh.querySelector(".kbwrap~.pbx");if(!at||!me)return;const x=HT(),l=newOnes(),n=l.filter(u=>!wvd(u)).length;
+ let box=sh.querySelector(".wlNew");if(!l.length||(!n&&newTop(l)<=+lsGet("alkitabNewHide",0))){if(box)box.remove();return}
+ const av=u=>`<span class="pav ${avCls(u)}" aria-hidden="true">${esc(ini1(memName(u)))}</span>`,dt=u=>new Date(MEM[u].joinedAt).toLocaleDateString(I()?"id-ID":"en-GB",{day:"numeric",month:"short"});
+ const row=u=>{const self=u===me,w=!self&&wvd(u);return`<div class="pmr">${av(u)}<div><span class="wlNm"><b>${esc(self?x.you+" ("+memName(u)+")":memName(u))}</b>${roleT(u)}</span><small>${esc(x.joined(dt(u))+(w?" · "+x.nwD:""))}</small></div>${self?"":w?`<span class="wlOk" aria-hidden="true">✓</span>`:`<button type="button" class="pbtn wlS" data-wlw="${esc(u)}" aria-label="${esc(x.wave(memName(u)))}">${esc(x.nwW)}</button>`}<button type="button" class="pbtn wlPl" data-wlr="${esc(u)}" aria-label="${esc(x.replay+": "+memName(u))}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z" fill="currentColor"/></svg></button></div>`};
+ const h=!n?`<div class="pmr wlHd"><div><b>${esc(x.nwN(l.length))}</b><small>${esc(x.nwAll)}</small></div><button type="button" class="wlHx" data-wln="hide" aria-label="${esc(x.close)}">×</button></div>`
+  :`<button type="button" class="pmr wlHd" data-wln="tog" aria-expanded="${NWO}"><span class="wlAvs">${l.slice(0,3).map(av).join("")}</span><div><b>${esc(x.nwN(l.length))}</b><small>${esc(x.nwG(n))}</small></div><svg class="wlCv" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+ <div class="wlAct"><button type="button" class="pbtn pri" data-wln="all"${NWB?" disabled":""}>${esc(x.nwB(n))}</button>${NWO?"":`<button type="button" class="pbtn" data-wln="tog">${esc(x.nwV)}</button>`}</div>${NWO?`<div class="wlRws">${(MEM[me]&&isNewM(me)?[me]:[]).concat(NWA?l:l.slice(0,5)).map(row).join("")}</div>${!NWA&&l.length>5?`<button type="button" class="wlMr" data-wln="more">${esc(x.nwM(l.length-5))}</button>`:""}`:""}`;
+ if(!box){box=D.createElement("section");box.className="pml wlNew";at.after(box)}
+ if(box._h===h)return;const f=box.contains(D.activeElement);box.innerHTML=box._h=h;if(f)(box.querySelector(".wlHd[data-wln]")||box.querySelector("button")).focus({preventScroll:true})}
+/* satu batch berisi satu sapaan per orang; kalau batch ditolak (misalnya satu akun baru saja dihapus), sisanya dikirim sendiri-sendiri */
+async function waveAll(){if(NWB||!me||!db)return;const l=newOnes().filter(u=>!wvd(u)),my=me;if(!l.length)return;NWB=true;refreshOpen();
+ const ref=u=>db.doc(`groups/${GID}/members/${u}`),add=()=>({welcomedBy:firebase.firestore.FieldValue.arrayUnion(my)});let ok=l;
+ try{const b=db.batch();l.forEach(u=>b.update(ref(u),add()));await b.commit()}
+ catch(e){const r=await Promise.all(l.map(u=>ref(u).update(add()).then(()=>true,()=>false)));ok=l.filter((_,i)=>r[i])}
+ NWB=false;if(me!==my)return;ok.forEach(u=>{const m=MEM[u];if(m&&!m.welcomedBy.includes(my))m.welcomedBy=[...m.welcomedBy,my]});refreshOpen();
+ if(ok.length)toastMsg(HT().nwT(ok.length),"👋");else toastMsg(HT().rulesOff,"⚠️")}
+D.addEventListener("click",e=>{const w=e.target.closest("[data-wlw]");if(w){wave(w.dataset.wlw,w);return}const r=e.target.closest("[data-wlr]");if(r){showWel(r.dataset.wlr);return}
+ const b=e.target.closest("[data-wln]");if(!b)return;const k=b.dataset.wln;if(k==="all"){waveAll();return}
+ if(k==="tog"){NWO=!NWO;if(!NWO)NWA=false}else if(k==="more")NWA=true;else if(k==="hide"){const l=newOnes();if(l.length)lsSet("alkitabNewHide",newTop(l))}newList()});
+function refreshOpen(){try{if(window.nyRefresh)window.nyRefresh()}catch(e){}try{if(W)drawCard();if(!(typeof leftGrp==="function"&&leftGrp()))newList()}catch(e){console.error(e)}}
 window.wlRole=()=>{refreshOpen();try{syncLead()}catch(e){}};/* v172: pemimpin di kartu sambutan ikut diperbarui */
 /* v151: dipakai sambutan Tahun Baru (hanya baca + markSeen) */
 window.wlApi={langBtn,markSeen,myM,mem:()=>MEM,name:memName,selfDone:()=>{SELFDONE=true},leader,avHtml,canEdit,editMsg:()=>editMsg()};
