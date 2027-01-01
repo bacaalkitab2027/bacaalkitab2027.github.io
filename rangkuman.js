@@ -14,7 +14,7 @@ en:{kick:m=>"Reading summary · "+m+" 2027",toc:["Story","Big story","Books","Ti
  share:"📤 Share to story",save:"💾 Save",saved:"✓ Saved",src:"WEB (public domain)",srcAll:"Bible quotes: WEB (public domain)",favA:r=>"Save "+r+" to Favourite verses",favB:r=>r+" is in Favourite verses. Tap to remove"}};
 const IDS=["kisah","alur","kitab","waktu","khusus","peta","pb","benang","tema","allah","yesus","hidup","tokoh","angka","ma","ayat","doa","depan"];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ld=(a,b)=>`light-dark(${a},${b})`;
+const ld=(a,b)=>`var(--L,${a}) var(--D,${b})`;
 const CSS=`:host{--bg:${ld("#f7f1e8","#1a1613")};--pn:${ld("#fffdf9","#26201b")};--ink:${ld("#2b2520","#f3ebe0")};--mut:${ld("#6f6257","#b9ab9c")};--a:${ld("#a83f64","#f19bb9")};--b:${ld("#3a68a3","#9cc0ec")};--g:${ld("#c99a2e","#e8bd5a")};--e:${ld("#e8dccb","#3c332b")};--soft:${ld("#f3e3d3","#3a2c2c")};--on:${ld("#fff","#1a1613")};--lit:Literata,Georgia,serif;--fig:Figtree,system-ui,sans-serif;display:block;height:100%}
 *{box-sizing:border-box}button{font:inherit;color:inherit}
 .scr{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:${ld("#e9e2d6","#0f0d0b")};color:var(--ink);font:15.5px/1.55 var(--fig)}

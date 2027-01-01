@@ -1,6 +1,6 @@
-const C="alkitab2027-v205";
+const C="alkitab2027-v207";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
-/* v205: everything slow happens in install, while the old version still serves the app. Activate must stay quick and never wait for the network:
+/* v207: everything slow happens in install, while the old version still serves the app. Activate must stay quick and never wait for the network:
    the browser holds every page load until activate is done, so one stuck download there left the installed app on its splash screen.
    Files in data/ that were opened before, and the Firebase and font files, are copied from the older cache (v168: still available offline after an update). */
 const BAWA=u=>u.origin===location.origin?u.pathname.includes("/data/"):/gstatic\.com$|googleapis\.com$/.test(u.hostname);
