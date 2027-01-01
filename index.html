@@ -3265,7 +3265,7 @@ function openKebun(){if(!me){askLogin();return}const id=L==="id",M=kbMembers(),t
   ${me&&myT.n<7&&!myT.dead?`<p class="shs">🍎 ${id?"Buah bisa dipetik setelah pohonmu 7 hari.":"You can pick fruit once your tree is 7 days old."}</p>`:""}
   <details class="kbh"><summary>${id?"Cara kerja kebun":"How the garden works"}</summary><ol>${(id?["Setiap anggota punya satu pohon. Makin setia membaca, makin besar pohonnya.","Sungai mengalir kalau semua anggota aktif sudah tuntas hari ini.","Burung datang bersarang setelah 50 hari.","Kebun ikut kalender gereja: salju di Adven dan Natal, kelopak bunga di Paskah.","Pohon teman layu? Ketuk Doakan, awan doa muncul di atas pohonnya.","Setiap berkat yang kamu tulis minggu ini menjadi kupu-kupu.","Petik satu buah sehari dari pohonmu untuk dikirim ke teman, dan satu buah sehari dari pohon teman untuk dirimu sendiri.","Rumahmu bertambah bata setiap satu kitab selesai. 66 kitab, rumahnya jadi.","Langit kebun ikut jam di HP: pagi, siang, senja, malam.","Pelangi muncul seminggu setelah kamu membaca kisah Nuh.","Hujan berkat turun kalau semua anggota menulis berkat di hari yang sama.","Nama pohon, domba, bunga hafalan, kolam doa, buah Roh, pupuk kuis dan kunang-kunang dari Pohonku juga terlihat di kebun."]:["Each member has one tree. The more faithfully you read, the bigger it grows.","The river flows when every active member has finished today.","Birds build a nest after 50 days.","The garden follows the church calendar: snow at Advent and Christmas, petals at Easter.","A friend's tree wilting? Tap Pray and a prayer cloud appears over it.","Each blessing you write this week becomes a butterfly.","Pick one fruit a day from your tree to send to a friend, and one a day from a friend's tree for yourself.","Your house gains bricks with each book finished. 66 books and it's complete.","The sky follows your phone's clock: morning, midday, dusk, night.","A rainbow appears for a week after you read the story of Noah.","Blessing rain falls when every member writes a blessing on the same day.","Tree names, sheep, memory flowers, prayer ponds, fruit of the Spirit, quiz fertiliser and fireflies from My tree also show in the garden."]).map(t=>`<li>${t}</li>`).join("")}</ol></details>`);
   const sh=$("ov").querySelector(".sh");if(sh)sh.classList.add("shw");kbShotBind()}
-function kbBuahForm(to){const id=L==="id";const ch=inYear?dayChapters(tM,tD):[];
+function kbBuahForm(to){const id=L==="id";const ch=inYear?dayChapters(tM,tD):[];SHK={k:"buah:"+to};
   sheet(`<h3>🍎 ${id?"Kirim buah ke":"Send fruit to"} ${esc(kbName(to))}${roleT(to)}</h3><p class="shs">${id?"Pilih ayat penyemangat. Buah ini terlihat oleh anggota kebun.":"Pick an encouraging verse. Garden members can see it."}</p><div class="frm"><input id="kbR" maxlength="30" placeholder="${id?"Ayat, mis. Yoh 15:8":"Verse, e.g. John 15:8"}" value="${ch.length?esc(shortBk(ch[0][0])+" "+ch[0][1]+":"):""}"><textarea id="kbN" maxlength="140" placeholder="${id?"Pesan singkat (boleh kosong)":"Short note (optional)"}"></textarea><p class="sterr" id="kbE" hidden></p><button class="btn pri" id="kbS">🍎 ${id?"Kirim":"Send"}</button></div>`);
   $("kbS").onclick=async()=>{const r=$("kbR").value.trim();if(!/\d/.test(r)||r.length<4){const e=$("kbE");e.textContent=id?"Tulis ayatnya, misalnya Yoh 15:8":"Write the verse, e.g. John 15:8";e.hidden=false;return}
     const b=$("kbS");b.disabled=true;const arr=[...(BUAHA[me]||[]),{to,r,n:$("kbN").value.trim().slice(0,140),a:TODN()}].slice(-30);
@@ -3393,9 +3393,15 @@ function drawAch(){
   if($("openSum"))$("openSum").onclick=()=>openSummary(inYear?tM:0);
   $("openBadges").onclick=openBadges;$("openStory").onclick=()=>openStory({t:"day"});$("openCert").onclick=()=>openCert();
 }
-function sheet(html){const o=$("ov");o.innerHTML=`<div class="sh" role="dialog" aria-modal="true"><button class="shx" aria-label="${X().close}">×</button>${html}</div>`;o.hidden=false;document.body.style.overflow="hidden";o.querySelector(".shx").onclick=closeSheet;o.onclick=e=>{if(e.target===o)closeSheet()};}
+function sheet(html){const o=$("ov");o.innerHTML=`<div class="sh" role="dialog" aria-modal="true"><button class="shx" aria-label="${X().close}">×</button>${html}</div>`;o.hidden=false;document.body.style.overflow="hidden";o.querySelector(".shx").onclick=()=>backSheet();o.onclick=e=>{if(e.target===o)backSheet()};}
+/* v207: lembar bertingkat. Lembar yang dibuka dari dalam lembar lain = anak; induknya disimpan di SHSTACK (elemen asli + posisi gulir + fungsi pembukanya).
+   backSheet() = naik satu tingkat (×, ketuk di luar, usap ke bawah, Escape, Kembali HP, sesudah Simpan); closeSheet() = tutup semua (pindah halaman).
+   Sebelum sheet(), pembuka boleh mengisi SHK={k:kunci,f:pembuka,s:tanda data}: saat kembali, f dipanggil hanya kalau s() berubah. Tanpa SHK, kuncinya judul lembar: judul sama = lembar yang sama digambar ulang. */
+let SHSTACK=[],SHCUR=null,SHK=null,SHBACK=false,backSheet=()=>closeSheet(),keInduk=()=>false;
+const shKebun=()=>!!SHCUR&&!$("ov").hidden&&[...SHSTACK,SHCUR].some(e=>e&&e.k==="kebun");
+const kbTanda=()=>JSON.stringify([BUAHA,PETA,DOAA,KBA]);
 function closeSheet(){const o=$("ov");o.hidden=true;o.innerHTML="";document.body.style.overflow=""}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)backSheet()});
 function openBadges(){if(!me){askLogin();return}
   const a=achState(),x=X();
   const chip=(on,title,sub,click)=>click?`<button type="button" class="bdg on" data-badge='${click}' aria-label="${esc(title)}: ${x.shareStory}"><i aria-hidden="true">★</i><b>${esc(title)}</b><small>${esc(sub)}</small><span class="bsh">📤 ${x.bShare}</span></button>`:`<div class="bdg ${on?"on":""}"><i aria-hidden="true">${on?"★":"☆"}</i><b>${esc(title)}</b><small>${esc(sub)}</small></div>`;
@@ -3766,7 +3772,7 @@ function wallHtml(){if(!me)return"";const x=PT(),l=wallList(),open=l.filter(e=>!
   const av=[...new Set(l.filter(e=>!e.a).map(e=>e.o))].slice(0,3).map(u=>`<span class="wpa">${esc(((nick[u]||names[u]||"?").trim().charAt(0)||"?").toUpperCase())}</span>`).join(""),f=l.find(e=>!e.a)||l[0];
   const mini=`<button class="wpmini" data-wall="1"><span class="wpav">${av||'<span class="wpa">🙏</span>'}</span><span class="wpmt"><b>🙏 ${x.wT}${open?` <span class="wprn">${open}</span>`:""}</b><span>${f?esc((nick[f.o]||names[f.o]||T.someone).slice(0,20))+roleT(f.o)+esc(": "+f.x):x.wNone}</span></span><span class="wpch" aria-hidden="true">›</span></button>`;
   return mini+`<div class="wpr"><div class="wprh"><small>🙏 ${x.wT}</small>${open?`<span class="wprn">${open}</span>`:""}</div>${l.length?l.slice(0,2).map(e=>wallItem(e,x)).join("")+`<button class="wpall" data-wall="1">${x.wAll(l.length)}</button>`:`<p class="wpe">${x.wNone}</p><button class="wpall" data-tool="doa">${x.wMine}</button>`}</div>`}
-function openWall(){if(!me){askLogin();return}const x=PT(),l=wallList();WALLOPEN=true;
+function openWall(){if(!me){askLogin();return}const x=PT(),l=wallList();WALLOPEN=true;SHK={k:"wall",f:openWall};
   sheet(`<h3>🙏 ${x.wT}</h3><p class="shs">${x.wSub}</p><div class="wps">${l.length?l.map(e=>wallItem(e,x)).join(""):`<p class="wpe">${x.wNone}</p>`}</div><button class="wpall" data-tool="doa">${x.wMine}</button>`)}
 let WALLOPEN=false;
 function togPray(k){if(!me||!db)return;const d={...(DIDA[me]||{})};if(d[k])delete d[k];else d[k]=Date.now();const ks=Object.keys(d).sort((a,b)=>d[b]-d[a]);if(ks.length>200)ks.slice(200).forEach(z=>delete d[z]);DIDA[me]=d;db.doc("berkat/"+me).set({didoakan:d},{mergeFields:["didoakan"]}).catch(()=>{});drawWeek();if(WALLOPEN&&!$("ov").hidden)openWall()}
@@ -4014,7 +4020,7 @@ function noteText(id){const i=id.indexOf("__"),u=id.slice(0,i),nk=id.slice(i+2);
 function openAdmin(){const ids=Object.keys(REP).sort((a,b)=>repList(b).length-repList(a).length);
   sheet(`<h3>${T.admT}</h3>`+(ids.length?ids.map(id=>{const{u,nk,n}=noteText(id),l=repList(id),kk=nk.split("-")[0];const why=[...new Set(l.map(r=>T.rWhys[r.why]||""))].join(", ");
     return`<div class="note"><b>${esc(who(u))}${roleT(u)}</b><small>${kk.slice(2)}/${kk.slice(0,2)} · ${T.admBy(l.length)} · ${esc(why)}</small><p>${n?esc(n.t):"<i>(sudah dihapus)</i>"}</p>${n?ayHtml(ayClean(n.v)):""}${n?`<button class="btn" data-admdel="${esc(id)}">${T.admDel}</button> `:""}<button class="btn alt" data-admkeep="${esc(id)}">${T.admKeep}</button></div>`}).join(""):`<p class="empty">${T.admNone}</p>`));
-  $("ov").onclick=async e=>{if(e.target===$("ov")){closeSheet();return}
+  $("ov").onclick=async e=>{if(e.target===$("ov")){backSheet();return}
     const dl=e.target.closest("[data-admdel]"),kp=e.target.closest("[data-admkeep]");const id=(dl||kp)&&(dl||kp).dataset[dl?"admdel":"admkeep"];if(!id)return;
     (dl||kp).disabled=true;try{if(dl){const{u,nk}=noteText(id);const n=myNotes(u);delete n[nk];await writeUser(u,n);notes[u]=n;}
       await Promise.all(repList(id).map(r=>db.doc("report/"+id+"__"+r.u).delete()));delete REP[id];drawDays();drawAdmin();openAdmin()}catch(err){(dl||kp).disabled=false;(dl||kp).textContent=T.fail}};
@@ -4063,7 +4069,7 @@ function openName(){if(!me)return;const id=L==="id",cur=nick[me]||names[me]||"";
     const b=$("nmSave");b.disabled=true;b.textContent=id?"Menyimpan…":"Saving…";
     try{await db.doc("berkat/"+me).set({nama:v},{merge:true});nick[me]=v;NICKOK=me;if(window.wlRole)wlRole();
       try{const q=await db.collection("resp").where("u","==",me).get();await Promise.all(q.docs.map(d=>d.ref.set({nama:v},{merge:true}).catch(()=>{})))}catch(_){}
-      if($("myNm"))$("myNm").textContent=v;closeSheet();render();toastMsg(id?"Nama disimpan":"Name saved")}
+      if($("myNm"))$("myNm").textContent=v;backSheet();render();toastMsg(id?"Nama disimpan":"Name saved")}
     catch(e){b.disabled=false;b.textContent=id?"Simpan":"Save";er.textContent=T.fail;er.hidden=false}}}
 function gateHtml(){return`<div class="gbx"><div style="font-size:44px">📖</div><h2 id="gH">${T.gateH}</h2><p>${T.gateP}</p><div><button class="gbtn" data-login><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M17.6 12.2c0-.4 0-.8-.1-1.2H12v2.3h3.2a2.7 2.7 0 0 1-1.2 1.8v1.5h1.9c1.1-1 1.7-2.5 1.7-4.4z" fill="#4285F4"/><path d="M12 18c1.6 0 2.9-.5 3.9-1.4L14 15.1c-.5.4-1.2.6-2 .6-1.5 0-2.8-1-3.3-2.4H6.8v1.5A6 6 0 0 0 12 18z" fill="#34A853"/><path d="M8.7 13.3a3.6 3.6 0 0 1 0-2.6V9.2H6.8a6 6 0 0 0 0 5.6z" fill="#FBBC05"/><path d="M12 8.4c.9 0 1.6.3 2.2.9l1.7-1.7A6 6 0 0 0 6.8 9.2l1.9 1.5c.5-1.4 1.8-2.3 3.3-2.3z" fill="#EA4335"/></svg>${T.login}</button></div><p class="gmsg" id="gMsg"></p><p class="gn">${T.gateN}</p></div>`}
 const LOCKSEL="#setBtn,[data-ks],#tree,.abtn,[data-hafal],[data-setor],[data-quiz],[data-scn],.rfc,[data-kebun],[data-kbdoa],[data-kbbuah],[data-kbpetik],[data-favday],[data-tool],[data-nubuat],[data-kitab],[data-wk],.wlk";
@@ -4196,7 +4202,7 @@ function profIc(u){return(PRA[u]&&PRA[u].ic)||(u===me?PROF.ic:"")}
 function avHtml(u){const ic=profIc(u);return`<span class="kav" aria-hidden="true">${ic?esc(ic):esc((who(u).trim().charAt(0)||"?").toUpperCase())}</span>`}
 function openProfile(u){if(!me){askLogin();return}const I=I2(),mine=u===me;
   if(!mine){const p=PRA[u];sheet(`<div class="pfh">${avHtml(u)}<div><h3 style="margin:0">${esc(who(u))}${roleT(u)}</h3>${p&&p.ks?`<p class="shs">${esc(p.ks)}</p>`:""}</div></div>${roleI(u)}${p?(p.ay?`<div class="pfa"><small>${I?"Ayat favorit":"Favourite verse"}</small><p>${esc(p.ay)}</p></div>`:""):`<p class="empty">${I?"Profil ini belum dibagikan.":"This profile isn't shared yet."}</p>`}${kbStatLine(u)}`);return}
-  const a=achState();
+  const a=achState();SHK={k:"profil",f:()=>openProfile(u),s:()=>who(u)};
   sheet(`<div class="pfh">${avHtml(me)}<div><h3 style="margin:0">${esc(who(me))}${roleT(me)}</h3><p class="shs">${a.full} ${I?"hari tuntas":"days done"} · ${a.books.size} ${I?"kitab tamat":"books done"}</p></div></div>${roleI(me)}
   <div class="frm"><span class="shs">${I?"Ikon":"Icon"}</span><div class="pfi" id="pfI">${ICONS.map(x=>`<button type="button" data-ic="${x}" aria-pressed="${x===PROF.ic}">${x}</button>`).join("")}</div>
   <input id="pfA" maxlength="200" placeholder="${I?"Ayat favorit, contoh: Mzm 119:105":"Favourite verse, e.g. Psalm 119:105"}" value="${esc(PROF.ay||"")}">
@@ -4205,7 +4211,7 @@ function openProfile(u){if(!me){askLogin();return}const I=I2(),mine=u===me;
   <button class="btn pri" id="pfS">${I?"Simpan":"Save"}</button></div><p class="shs" style="margin-top:8px">${I?"Tidak ada peringkat atau perbandingan. Nama diubah lewat ✏️ Ganti nama.":"No rankings or comparisons. Change your name with ✏️ Change name."}</p>`);
   $("pfI").onclick=e=>{const b=e.target.closest("[data-ic]");if(!b)return;PROF.ic=b.dataset.ic;$("pfI").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
   $("pfS").onclick=async e=>{const b=e.currentTarget;PROF={ic:PROF.ic,ay:$("pfA").value.trim().slice(0,200),ks:$("pfK").value.trim().slice(0,40),pub:$("pfP").checked?1:0};lsSet("alkitabProfil",PROF);
-    b.disabled=true;try{await db.doc("berkat/"+me).set({profil:PROF.pub?{ic:PROF.ic,ay:PROF.ay,ks:PROF.ks}:firebase.firestore.FieldValue.delete()},{merge:true});if(PROF.pub)PRA[me]=cleanProf(PROF);else delete PRA[me];closeSheet();toastMsg(I?"Profil disimpan":"Profile saved")}catch(_){b.disabled=false;b.textContent=T.fail}}}
+    b.disabled=true;try{await db.doc("berkat/"+me).set({profil:PROF.pub?{ic:PROF.ic,ay:PROF.ay,ks:PROF.ks}:firebase.firestore.FieldValue.delete()},{merge:true});if(PROF.pub)PRA[me]=cleanProf(PROF);else delete PRA[me];backSheet();toastMsg(I?"Profil disimpan":"Profile saved")}catch(_){b.disabled=false;b.textContent=T.fail}}}
 function kbStatLine(u){const k=KBA[u];if(!k)return"";const I=I2();return`<p class="shs" style="margin-top:10px">🌳 ${I?"Pohon":"Tree"}: ${k.n} ${I?"hari":"days"} · 📜 ${k.b} ${I?"kitab tamat":"books done"}</p>`}
 /* --- 9. Papan semangat grup (tanpa peringkat) --- */
 function smgHead(){const I=I2(),n=new Date(),y=n.getFullYear();
@@ -4379,7 +4385,7 @@ const goSec=(v,id,sub)=>{setView(v);setTimeout(()=>{const e=$(id);if(e){const dt
 window.goRn=(m,d)=>{if(m==null){[m,d]=inYear?[tM,tD]:(now.getFullYear()>2027?[11,31]:[0,1])}if(window.cgGo)window.cgGo(m,d,"card");else setView("cal");setTimeout(()=>{const e=document.querySelector("#days .dp section,#days .cdl");if(e)goEl(e,"center")},450)};
 const MI={my27:"🧭",tree:"🌳",pray:"🙏",bk:"💗",sum:"📖",wall:"🙏",bg:window.FLAGSVG||"🏳️",smg:"🤝",tq:"📮",doa:"🙏",fav:"⭐",hafal:"📜",quiz:"❓",setor:"🎥",rn:"💭",badge:"🏅",story:"📸",cert:"📜",album:"🌳",berkat:"💗",kuis:"🧠",achM:"🏅",set:"⚙️"};
 function menu(t,ks2){const x=X2();sheet(`<h2 style="margin:0 0 4px">${MI[t==="ach"?"achM":t]||"☰"} ${esc(x[t]||x.more)}</h2><div class="dmnu">${ks2.map(k=>`<button data-dm="${k}"><span>${MI[k]}</span>${esc(x.m[k]||x[k==="achM"?"ach":k])}${(()=>{const q=D.querySelector(`#ksl [data-ks="${k}"] .ksn`);return q?` <span class="ksn">${esc(q.textContent)}</span>`:""})()}</button>`).join("")}</div>`);
- D.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const k=b.dataset.dm;closeSheet();ACT[k]()})}
+ D.querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{const k=b.dataset.dm;/* v207: yang berupa lembar dibuka di atas menu ini, yang berupa halaman menutup menu */if(!["tree","album","kebun","achM","badge","story","cert","setor"].includes(k))closeSheet();ACT[k]()})}
 const NAV=[["home","🏠"],["my27","🧭"],["cal","📅"],["pray","🙏"],["kebun","🏡"],["tree","🌳"],["kuis","🧠"],["achM","🏅"],["set","⚙️"]];
 const BN=[["home","🏠"],["cal","📅"],["pray","🙏"],["kebun","🏡"],["more","☰"]];
 const GD=[["rn","💭"],["hafal","📜"],["doa","🙏"],["quiz","❓"]];
@@ -4465,14 +4471,18 @@ function dNext(m,d){const r=reading(m,d),v=st[key(m,d)]||"",it=items(m,d),k=it.f
 window.dNext=()=>{const[m,d]=tday();return dNext(m,d)};
 const DADG=D.createElement("div");DADG.id="dAdgH";DADG.className="dAdgH";DADG.hidden=true;
 if(TGLUJI){const tb=D.createElement("div");tb.className="tglUji";tb.textContent="🧪 "+(L==="id"?"Tanggal uji ":"Test date ")+TGLUJI;D.body.appendChild(tb)}
+/* v207: selama lembar Kebun atau anaknya terbuka, yang aktif di menu adalah Kebun */
+const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
+function drawNav(){const x=X2(),view=shKebun()?"kebun":D.body.dataset.view;
+ setH($("dSb"),logo()+NAV.map(([k,e])=>`<button class="dnv${k===view||(k==="set"&&view==="rem")?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER);
+ setH(bn,BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join(""));}
+window.drawNav=drawNav;
 function drawDash(){const x=X2(),[m0,d0]=tday(),view=D.body.dataset.view;
  /* v123: rewrite the menu and header only when they change. Rewriting them on every redraw swallowed taps (bell and bottom menu needed several taps). */
- const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
- setH($("dSb"),logo()+NAV.map(([k,e])=>`<button class="dnv${k===view?" on":""}" data-da="${k}"${k===view?' aria-current="page"':""}><span class="di" aria-hidden="true">${e}</span>${esc(k==="achM"?x.ach:x[k])}</button>`).join("")+`<div class="dsp"></div>`+FLOWER);
+ drawNav();
  const mp=$("mus").getAttribute("aria-pressed")==="true";
  if(!$("dGy")){const b=D.createElement("button");b.id="dGy";b.type="button";b.dataset.disp="";b.setAttribute("aria-haspopup","true");b.innerHTML=SLID;grp.appendChild(b)}$("dGy").setAttribute("aria-label",x.disp);$("dGy").title=x.disp;/* v197: panel Tampilan juga di komputer */
  setH($("dTb"),logo()+`<div class="dlg" role="group" aria-label="${I()?"Bahasa":"Language"}"><button data-lang="id" aria-pressed="${L==="id"}" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" aria-pressed="${L==="en"}" aria-label="English">EN</button></div><button class="dib" data-dmus aria-label="${esc(x.music)}" aria-pressed="${mp}">${NOTE}</button><button class="dib" data-disp aria-label="${esc(x.disp)}" aria-haspopup="true">${SLID}</button><button class="dpl dacc" data-acc id="dAcc2"></button>`);
- setH(bn,BN.map(([k,e])=>`<button data-da="${k}" class="${k===view||(k==="more"&&(view==="kuis"||view==="my27"||view==="set"||view==="rem"))?"on":""}"${k===view?' aria-current="page"':""}><span aria-hidden="true">${e}</span>${esc(k==="kebun"?x.kebunS:x[k])}</button>`).join(""));
  $("dHt").textContent=view==="cal"?x.cal:view==="pray"?x.pray:view==="kuis"?x.kuis:x.home;
  dk.innerHTML=isDark()?SUN:MOON;dk.setAttribute("aria-label",isDark()?x.light:x.dark);dk.setAttribute("aria-pressed",isDark());dsc.setAttribute("aria-label",scrL());dsc.setAttribute("aria-pressed",isScrap());
  $("mus").setAttribute("aria-label",x.music);
@@ -4643,6 +4653,7 @@ openTree=function(){if(!me){askLogin();return}const t=TRS,x=trLines(t),p=P(),id=
  if(o.lush)earned.push(["🧪",p.fert,p.fertS]);else locked.push(p.lk.fert);
  const st=t.dead?`<b>${esc(x.big)}</b><small>${esc(x.a)}</small><small>${esc(x.b)}</small>`:`<b>${esc(treeInfo(t.n).stage)}</b> <span>· ${esc(p.days(t.n))}</span><small>${esc(x.b)}</small>${treeMode(t)?`<small class="pw">${esc(x.a.split(" · ").slice(1).join(" · "))}</small>`:""}`;
  const rules=`<p>${id?"Setiap hari yang kamu tuntaskan membuat pohon ini tumbuh: benih, tunas, pohon muda, rindang, berbunga, lalu berbuah. Kalau 3 hari tidak membaca, pohonnya layu. Kalau 7 hari, pohonnya mati, dan kamu mulai lagi dari benih saat membaca lagi. Centang bacaanmu tidak hilang.":"Every day you complete makes this tree grow: seed, sprout, young tree, leafy, blooming, then fruit. Miss 3 days and it wilts. Miss 7 and it dies, and you start again from a seed when you read again. Your checkmarks are not lost."} <a href="${passUrl("MZM 1:3")}" target="_blank" rel="noopener">${id?"Mzm 1:3":"Ps 1:3"}</a></p>${x.full?`<p>${id?"Ada orang yang duduk berteduh di bawah pohonmu dan menikmati buahnya. Artinya, firman yang kamu baca setahun ini tidak berhenti di dirimu sendiri. Hidupmu menjadi tempat berteduh dan berkat bagi keluarga, teman, dan orang di sekitarmu, seperti pohon di tepi aliran air yang berbuah pada musimnya.":"Someone is resting in your tree's shade and enjoying its fruit. The word you read this year does not stop with you. Your life becomes shade and blessing for your family, friends and those around you, like a tree by streams of water that bears fruit in season."} <a href="${passUrl("YOH 15:8")}" target="_blank" rel="noopener">${id?"Yoh 15:8":"John 15:8"}</a></p>`:""}`;
+ SHK={k:"pohon"};
  sheet(`<div class="phd"><div><h3>${esc(p.my)}</h3><button class="pnm" id="pNm" aria-expanded="false" aria-controls="pNp">${nmBtn}</button></div><button class="pib" id="pInf" aria-label="${esc(p.info)}" aria-controls="pHow">${IINFO}</button></div>
  <div class="pnp" id="pNp" hidden><label for="trNm" class="shs">${esc(p.nmL)}</label><input id="trNm" maxlength="16" placeholder="${esc(p.give)}" value="${trEsc(TNAME)}"><div class="pnb"><button class="pbtn" id="trNmC">${esc(p.cancel)}</button><button class="pbtn pri" id="trNmS">${esc(p.save)}</button></div></div>
  <section class="pcard"><div class="trbig" id="trBig">${trArt(t,"tb")}</div><div class="pst">${st}</div>${stepper(t.n,t.dead)}<p class="pq">“${esc(x.m.t)}” <a href="${passUrl(x.m.r)}" target="_blank" rel="noopener">${esc(x.m.l)}</a></p><div class="pact">${t.dead?"":`<button class="pbtn pri" id="trSh">📤 ${esc(p.share)}</button>`}<button class="pbtn" data-kebun>🏡 ${esc(p.garden)}</button></div></section>
@@ -4675,6 +4686,7 @@ async function kbPetik(u,btn){const x=P(),id=I(),M=kbMembers(),m=M.find(q=>uOf(q
  const arr=[...(PETA[me]||[]),{f:u,a:TODN(),m:mi}].slice(-30);
  try{await db.doc("berkat/"+me).set({petik:arr},{merge:true});PETA[me]=arr}catch(e){if(btn)btn.disabled=false;const n=D.createElement("p");n.className="sterr";n.textContent=x.pkFail;btn&&btn.parentNode&&btn.parentNode.after(n);return}
  const q=MOT[mi],ref=q[2].replace(/^(\S+)/,b=>BK[b]||b).replace(/-/g,"–"),nm=mName(u),pick=canPickFrom();
+ SHK={k:"petik:"+u};
  sheet(`<button class="pback" data-kbm="${esc(u)}">‹ ${esc(nm)}</button><div class="pkf" aria-hidden="true">🍇</div><h3 style="text-align:center">${nmFill(x.pkT,esc(nm)+roleT(u))}</h3><p class="shs" style="text-align:center">${esc(x.pkS)}</p>
  <section class="pcard" style="text-align:center"><p class="pkv">“${esc(id?q[0]:q[1])}”</p><b>${esc(ref)}</b></section>
  <div class="pact" style="justify-content:center">${pick?`<button class="pbtn pri" data-kbbuah="${esc(u)}">🍎 ${esc(x.pkSendTo(nm))}</button>`:""}<button class="pbtn" data-kebun>🏡 ${esc(x.back)}</button></div>`);
@@ -4697,6 +4709,7 @@ openKebun=function(){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(),
  const got=[];for(const f in BUAHA)(BUAHA[f]||[]).forEach(e=>{if(e.to===me&&today-e.a<=30)got.push({...e,f})});got.sort((a,b)=>b.a-a.a);
  const prMe=kbPrayers(me);
  const info=(id?["Setiap anggota punya satu pohon. Makin setia membaca, makin besar pohonnya.","Sungai mengalir kalau semua anggota aktif sudah tuntas hari ini.","Burung datang bersarang setelah 50 hari.","Kebun ikut kalender gereja: salju di Adven dan Natal, kelopak bunga di Paskah.","Pohon teman layu? Buka pohonnya lalu ketuk Doakan, awan doa muncul di atas pohonnya.","Setiap berkat yang kamu tulis minggu ini menjadi kupu-kupu.","Petik satu buah sehari dari pohonmu untuk dikirim ke teman, dan satu buah sehari dari pohon teman untuk dirimu sendiri.","Rumahmu bertambah bata setiap satu kitab selesai. 66 kitab, rumahnya jadi.","Langit kebun ikut jam di HP: pagi, siang, senja, malam.","Pelangi muncul seminggu setelah kamu membaca kisah Nuh.","Hujan berkat turun kalau semua anggota menulis berkat di hari yang sama.","Ketuk pohon atau nama teman untuk melihat pohonnya."]:["Each member has one tree. The more faithfully you read, the bigger it grows.","The river flows when every active member has finished today.","Birds build a nest after 50 days.","The garden follows the church calendar: snow at Advent and Christmas, petals at Easter.","A friend's tree wilting? Open it and tap Pray, and a prayer cloud appears over it.","Each blessing you write this week becomes a butterfly.","Pick one fruit a day from your tree to send to a friend, and one a day from a friend's tree for yourself.","Your house gains bricks with each book finished. 66 books and it's complete.","The sky follows your phone's clock: morning, midday, dusk, night.","A rainbow appears for a week after you read the story of Noah.","Blessing rain falls when every member writes a blessing on the same day.","Tap a friend's tree or name to see their tree."]);
+ SHK={k:"kebun",f:()=>openKebun(),s:kbTanda};
  sheet(`<div class="phd"><div><h3>${esc(x.gT)}</h3><p class="psub">${esc(sub)}</p></div><button class="pib" id="gInf" aria-label="${esc(x.gInfo)}" aria-expanded="false" aria-controls="gInfo">${IINFO}</button></div>
  <div class="pgi" id="gInfo"><ol>${info.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
  <div class="kbwrap"><div class="kbsv"><div class="kbin">${svg}<div class="kbov">${ov}</div></div></div></div><p class="kbzh">${id?"Cubit gambar dengan dua jari untuk memperbesar":"Pinch the picture with two fingers to zoom"}</p>
@@ -4738,6 +4751,7 @@ function openMember(u){if(!me){askLogin();return}const x=P(),id=I(),M=kbMembers(
  const al=String(raw(u).al||"").split(";");const fr=Array.from({length:12},(_,i)=>{const v=al[i];if(!v)return null;const a=v.split(".").map(Number);return{n:a[0]||0,gap:a[1]||0,prev:a[2]||0,dead:!!a[3]}});
  const aSvg=(f,i)=>{const oo={nm:o.nm||"",roh:f.dead?0:Math.min(9,Math.floor(f.n/40))};return f.dead?treeSvg(f.prev,"dead","pa"+i,oo):treeSvg(f.n,f.n>0&&f.gap>=3,"pa"+i,oo)};
  const nb=(()=>{const nn=notes[u]||{},t0=Date.now()-7*864e5;let c=0;for(const q in nn){const e=nn[q];if(e&&+e.at>t0)c++}return c})();
+ SHK={k:"m:"+u,f:()=>kbOpenMember(u),s:kbTanda};
  sheet(`<button class="pback" data-kebun>‹ ${esc(x.back)}</button><div class="pph"><span class="pav ${avc(u)}" aria-hidden="true">${esc(ini(nm))}</span><div><h3>${esc(nm)}${roleT(u)}</h3>${o.nm?`<small>🌳 ${esc(o.nm)}</small>`:""}</div></div>${roleI(u)}
  <section class="pcard"><div class="trbig">${art}</div><div class="pst">${m.dead?`<b>${esc(x.dd)} 🥀</b>`:`<b>${esc(treeInfo(n).stage)}</b> <span>· ${esc(x.days(n))}</span>`}</div>${stepper(n,m.dead)}<div class="pmeta"><span class="pch">🔥 ${esc(x.streak(sk))}</span><span class="pch ${sc}">${esc(stx)}</span>${pr.length?`<span class="pch">🙏 ${pr.length}</span>`:""}</div>
  ${(m.dead||m.g>=3)||pick||pf==="ok"?`<div class="pact">${(m.dead||m.g>=3)?`<button class="pbtn" data-kbdoa="${esc(u)}" ${iPr?"disabled":""}>🙏 ${esc(iPr?x.prayed:x.pray)}</button>`:""}${pf==="ok"?`<button class="pbtn pri" data-kbpetik="${esc(u)}">🍇 ${esc(x.pick)}</button>`:""}${pick?`<button class="pbtn${pf==="ok"?"":" pri"}" data-kbbuah="${esc(u)}">🍎 ${esc(x.send)}</button>`:""}</div>`:""}${pf==="done"?`<div class="pnote"><span aria-hidden="true">🍇</span>${esc(x.pkDone)}</div>`:pf==="young"?`<div class="pnote"><span aria-hidden="true">🍇</span>${esc(x.pkYoung)}</div>`:""}</section>
@@ -5489,7 +5503,7 @@ async function openAkt(fresh,bell){if(!me){askLogin();return}
 {const _s=sheet;sheet=function(){const o=$("ov");o.classList.remove("ntov");return _s.apply(this,arguments)};
  const _c=closeSheet;closeSheet=function(){const o=$("ov"),was=o.classList.contains("ntov");o.classList.remove("ntov");clearTimeout(NTT);const r=_c.apply(this,arguments);if(was&&NTBELL&&NTBELL.isConnected&&innerWidth>=768)try{NTBELL.focus({preventScroll:true})}catch(_){}return r}}
 /* hook into the dashboard redraw */
-function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();drawBell();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
+function redraw(){try{drawCU();drawCuRows();drawInv();drawRcHome();drawRem();drawBell();const v=D.body.dataset.view;if(v==="rem"){const h=$("dHt");if(h&&h.textContent!==C().rem)h.textContent=C().rem;D.querySelectorAll('#dSb [data-da="set"]').forEach(b=>{if(shKebun())return;b.classList.add("on");b.setAttribute("aria-current","page")})}}catch(e){console.error(e)}}
 const _dp=window.drawPages;window.drawPages=function(){if(_dp)_dp();redraw()};
 redraw();}
 /* v91: after-reading flow on Home. Adds new data only (localStorage alkitabGrow + progress.grow {MMDD:{f,c,rn,bk,bg,hf,sm}}); checks and other features unchanged. */
@@ -5629,13 +5643,51 @@ const _mq=mergeQuizCloud;mergeQuizCloud=function(d){_mq(d);if(!d)return;const c=
  let lv=D.body.dataset.view;const _dp2=window.drawPages;window.drawPages=function(){if(_dp2)_dp2();const v=D.body.dataset.view;if(v!==lv){lv=v;setTimeout(fix,120)}};/* v119: no 1px scroll nudge when switching pages (it made the page jump) */
  if(D.readyState==="complete")setTimeout(nudge,300);else addEventListener("load",()=>setTimeout(nudge,300));D.addEventListener("visibilitychange",()=>{if(!D.hidden)setTimeout(nudge,300)})}
 /* phone Back button: previous page, or close the open pop up, instead of leaving the app */
-{let POP=false,IGN=0,QP=null,SHT=0,cv=D.body.dataset.view||"home";
- try{history.replaceState({...(history.state||{}),v:cv},"")}catch(_){}
- const ovOpen=()=>{const o=$("ov");return o&&!o.hidden};
- const _sh=sheet;sheet=function(){const was=ovOpen();const r=_sh.apply(this,arguments);if(!was&&ovOpen()){SHT=performance.now();/* v123: if a close is still going back in history, push after it lands (pushing now made the next Back or close jump to another page) */if(IGN)QP={v:D.body.dataset.view,sh:1};else try{history.pushState({v:D.body.dataset.view,sh:1},"")}catch(_){}}return r};
- const _cs=closeSheet;closeSheet=function(){const was=ovOpen();_cs.apply(this,arguments);if(!was||POP)return;if(QP&&QP.sh){QP=null;return}if(history.state&&history.state.sh){IGN++;history.back();/* v123: if that Back never reports back, stop waiting for it */const n=IGN;setTimeout(()=>{if(IGN&&IGN===n){IGN=0;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}}},1500)}};
- let VT=0;const _dp3=window.drawPages;window.drawPages=function(){if(_dp3)_dp3();const v=D.body.dataset.view;if(v&&v!==cv){cv=v;if(!POP){VT=performance.now();if(IGN)QP={v};else try{history.pushState({v},"")}catch(_){}}}};
- addEventListener("popstate",e=>{if(IGN){IGN--;if(QP){try{history.pushState(QP,"")}catch(_){}QP=null}return}/* a stray popstate that keeps us on the pop up entry (some Android apps send one) must not close it */if(ovOpen()&&((e.state&&e.state.sh)||performance.now()-SHT<300))return;/* v119: same for a stray one right after a menu tap (it sent the page back to Home) */if(!ovOpen()&&performance.now()-VT<500){try{history.pushState({v:D.body.dataset.view},"")}catch(_){}return}POP=true;try{if(ovOpen()){closeSheet();return}const v=(e.state&&e.state.v)||"home";if(v!==D.body.dataset.view&&window.setView){window.setView(v);scrollTo({top:0})}}finally{POP=false}})}
+{let POP=false,BUSY=0,BN=0,PV=null,SHT=0,cv=D.body.dataset.view||"home";
+ try{history.replaceState({...(history.state||{}),v:cv,sh:undefined},"")}catch(_){}
+ const ovOpen=()=>{const o=$("ov");return o&&!o.hidden},dalam=()=>ovOpen()?SHSTACK.length+1:0,tk=s=>+((s||{}).sh)||0;
+ const push=s=>{try{history.pushState(s,"")}catch(_){}};
+ /* v207: samakan riwayat dengan layar: satu langkah {sh:tingkat} per lembar. Selama Kembali yang kita minta belum mendarat (BUSY), tunggu (v123). */
+ const sama=diam=>{if(BUSY)return;let h=tk(history.state);const d=dalam();
+  if(h>d&&!diam){const n=BUSY=++BN;history.go(d-h);setTimeout(()=>{if(BUSY===n){BUSY=0;sama(true)}},1500);return}
+  if(PV){push({v:PV});PV=null;h=0}
+  while(h<d)push({v:D.body.dataset.view,sh:++h})};
+ let NV=0;const nav=()=>{if(!NV)NV=setTimeout(()=>{NV=0;if(window.drawNav)drawNav()},0)};
+ const judul=h=>{const m=/<h[23][^>]*>([\s\S]*?)<\/h[23]>/.exec(h);return"j:"+(m?m[1]:String(h).slice(0,200)).replace(/<[^>]*>/g,"").trim()};
+ const gulir=e=>{const o=$("ov");for(const[x,y,l]of e.g){x.scrollTop=y;x.scrollLeft=l}const sh=o.querySelector(".sh");if(sh&&sh!==e.n){sh.scrollTop=e.y;const k=sh.querySelector(".kbsv");if(k)k.scrollLeft=e.kx}};
+ const simpan=()=>{const o=$("ov"),n=o.querySelector(".sh"),f=D.activeElement,k=n.querySelector(".kbsv");
+  SHSTACK.push({...SHCUR,n,c:o.className,oc:o.onclick,y:n.scrollTop,kx:k?k.scrollLeft:0,g:[n,...n.querySelectorAll("div,ul,ol,section,textarea")].filter(x=>x.scrollTop||x.scrollLeft).map(x=>[x,x.scrollTop,x.scrollLeft]),fo:n.contains(f)?f:null});n.remove()};
+ /* tampilkan lagi lembar di tingkat t (1 = paling bawah) */
+ const keTk=t=>{const o=$("ov"),e=SHSTACK[t-1],anak=SHSTACK[t]||SHCUR;SHSTACK.length=t-1;SHCUR={k:e.k,f:e.f,s:e.s,sg:e.sg};
+  o.className=e.c;o.replaceChildren(e.n);o.onclick=e.oc;gulir(e);
+  if(e.f&&(!e.s||e.s()!==e.sg)){SHBACK=true;try{e.f()}catch(x){console.error(x)}finally{SHBACK=false}gulir(e)}
+  else if(e.k==="kebun"){if(anak&&/^m:/.test(anak.k)){const s=[...e.n.querySelectorAll(".pmr[data-kbm]")].find(b=>b.dataset.kbm===anak.k.slice(2)),c=s&&s.querySelector(".v146v");if(c){const p=c.previousSibling;if(p&&p.nodeType===3)p.data=p.data.replace(/ · $/,"");c.remove()}}if(window.kbBaru)kbBaru()}
+  if(window.a7Hidup)a7Hidup();if(e.fo&&e.fo.isConnected)e.fo.focus({preventScroll:true});else{const b=o.querySelector(".shx");if(b)b.focus({preventScroll:true})}
+  nav();if(!POP)sama()};
+ backSheet=()=>{if(ovOpen()&&SHSTACK.length)keTk(SHSTACK.length);else closeSheet()};
+ keInduk=k=>{if(SHBACK||!ovOpen())return false;const i=SHSTACK.findIndex(e=>e.k===k);if(i<0)return false;keTk(i+1);return true};
+ const _sh=sheet;sheet=function(h){const K=SHK||{k:judul(h)};SHK=null;const o=$("ov");let bk=null;
+  if(ovOpen()&&SHCUR&&SHCUR.k!==K.k){const i=SHSTACK.findIndex(e=>e.k===K.k),kel=/^(m|petik|buah):/;
+   if(i>=0){bk=SHSTACK[i];SHSTACK.length=i}
+   else if(K.k==="kebun"&&kel.test(SHCUR.k)){/* "‹ Kebun komsel" di pohon teman yang dibuka dari luar Kebun: ganti, jangan ditumpuk */while(SHSTACK.length&&kel.test(SHSTACK[SHSTACK.length-1].k))SHSTACK.pop()}
+   else if(!SHCUR.tmp&&!o.classList.contains("ntov"))simpan()}
+  else if(!ovOpen())SHSTACK=[];
+  const r=_sh.apply(this,arguments);SHCUR={...K,sg:K.s?K.s():0,tmp:/<p class="shs">(…|Memuat…|Loading…)<\/p>/.test(h)};
+  if(bk)queueMicrotask(()=>gulir(bk));else SHT=performance.now();usap();sama();nav();return r};
+ const _cs=closeSheet;closeSheet=function(){const was=ovOpen();SHSTACK=[];SHCUR=null;_cs.apply(this,arguments);if(!was)return;nav();if(!POP)sama()};
+ let VT=0;const _dp3=window.drawPages;window.drawPages=function(){if(_dp3)_dp3();const v=D.body.dataset.view;if(v&&v!==cv){cv=v;if(!POP){VT=performance.now();PV=v;sama()}}};
+ addEventListener("popstate",e=>{if(BUSY){BUSY=0;sama();return}const t=tk(e.state);/* a stray popstate that keeps us on the pop up entry (some Android apps send one) must not close it */if(ovOpen()&&(t>=dalam()||performance.now()-SHT<300))return;/* v119: same for a stray one right after a menu tap (it sent the page back to Home) */if(!ovOpen()&&performance.now()-VT<500){push({v:D.body.dataset.view});return}POP=true;try{if(ovOpen()){if(t)keTk(t);else closeSheet();return}const v=(e.state&&e.state.v)||"home";if(v!==D.body.dataset.view&&window.setView){window.setView(v);scrollTo({top:0})}}finally{POP=false}});
+ /* v207: usap ke bawah menutup lembar (HP), hanya dari posisi paling atas; tidak di isian yang sudah ditulisi, peta, dan gambar yang sedang diperbesar. Panel notifikasi punya usapannya sendiri. */
+ let US=false;const usap=()=>{if(US)return;US=true;const ov=$("ov");let S=null,x0=0,y0=0,dy=0,jalan=false;
+ const usai=()=>{const s=S;S=null;if(!s)return;s.style.top="";if(jalan&&dy>90&&s.isConnected)backSheet()};
+ ov.addEventListener("touchstart",e=>{if(S){S.style.top="";S=null}const g=e.target.closest&&e.target.closest(".sh");if(!g||e.touches.length!==1||innerWidth>=768||g.classList.contains("ntp")||e.target.closest("input,textarea,select,video,audio,iframe,[draggable=true],.kbzz,.pmw svg,.ur"))return;
+  for(let q=e.target;q;q=q.parentElement){if(q.scrollTop>0)return;if(q===ov)break}
+  if([...g.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea")].some(i=>i.value!==i.defaultValue))return;
+  S=g;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dy=0;jalan=false},{passive:true});
+ ov.addEventListener("touchmove",e=>{if(!S)return;if(e.touches.length!==1){S.style.top="";S=null;return}const dx=e.touches[0].clientX-x0;dy=e.touches[0].clientY-y0;
+  if(!jalan){if(dy<=0||Math.abs(dx)>dy){if(Math.hypot(dx,dy)>6)S=null;return}if(dy>8)jalan=true}
+  if(e.cancelable)e.preventDefault();if(jalan)S.style.top=Math.max(0,dy)+"px"},{passive:false});
+ ov.addEventListener("touchend",usai);ov.addEventListener("touchcancel",()=>{if(S)S.style.top="";S=null})}}
 draw();}
 
 /* v102 My 2027: personal yearly vision journal. New data only: localStorage alkitabVis + progress/{uid}.vis {"2027":{...}} (owner only);
@@ -5837,7 +5889,7 @@ function openVMenu(id){const y=pageY();if(archived(y))return;const x=V(),o=yo(y)
  sheet(`<h3>${esc(hp.x)}</h3><div class="vMenu">${hp.s?B("act",x.mAct,"pri"):B("edit",x.mEdit,"pri")+B("done",x.mDone)+B("let",x.mLet)+(i>0?B("up","↑ "+x.mUp):"")+(i>=0&&i<sib.length-1?B("down","↓ "+x.mDown):"")}${B("del",x.mDel,"alt vDel")}</div>`);
  const mv=d=>{const t=sib[i+d];if(!t)return;upd(y,o=>{const a=o.h.findIndex(z=>z.id===hp.id),b=o.h.findIndex(z=>z.id===t.id);if(a<0||b<0)return;const q=o.h[a];o.h[a]=o.h[b];o.h[b]=q})};
  $("ov").querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{const k=b.dataset.vm;
-  if(k==="edit"){closeSheet();setTimeout(()=>openHope(id),0);return}
+  if(k==="edit"){openHope(id);return}
   if(k==="del"){if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent=x.delQ;return}upd(y,o=>{o.h=o.h.filter(z=>z.id!==id);for(const q in o.ln)if(o.ln[q]===id)delete o.ln[q]});closeSheet();return}
   if(k==="done"||k==="let")upd(y,o=>{const z=o.h.find(q=>q.id===id);if(z){z.s=k;delete z.st}});
   else if(k==="act")upd(y,o=>{const z=o.h.find(q=>q.id===id);if(z)delete z.s});
@@ -5982,7 +6034,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v204";
+window.APPV="v207";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
@@ -6101,7 +6153,7 @@ function drawSet(){let el=$("dSet");if(!el){el=D.createElement("section");el.cla
 function invite(){const x=X(),url="https://"+APPURL+"/",t=x.invT;if(navigator.share){navigator.share({title:T.title,text:t,url}).catch(()=>{});return}
  try{navigator.clipboard.writeText(t+" "+url).then(()=>toastMsg(x.copied),()=>toastMsg(url))}catch(e){toastMsg(url)}}
 function openChg(){const x=X(),off=!SHR.t&&!SHR.s&&!SHR.b;sheet(`<div class="stSh"><h3>${esc(x.chgH)}</h3><p class="shs">${esc(x.chgP)}</p><div class="shb"><button class="btn${off?" pri":""}" id="stLv">${esc(off?x.rejoin:x.leave)}</button><button class="btn" id="stLvC">${esc(x.cancel)}</button></div></div>`);
- $("stLvC").onclick=closeSheet;
+ $("stLvC").onclick=()=>backSheet();
  $("stLv").onclick=async()=>{const b=$("stLv");if(!off&&!b.dataset.ok){b.dataset.ok=1;b.textContent=x.leaveY;return}b.disabled=true;await setShare(off?{t:1,s:1,b:1}:{t:0,s:0,b:0});closeSheet();toastMsg(off?x.joined:x.left);drawSet()}}
 function openSee(){const x=X(),r=(id,k,t,s)=>`<div class="stR"><div class="t"><b id="${id}L">${esc(t)}</b><small>${esc(s)}</small></div><button class="sw" role="switch" id="${id}" data-shk="${k}" aria-checked="${SHR[k]!==0}" aria-labelledby="${id}L"></button></div>`;
  sheet(`<div class="stSh"><h3>${esc(x.seeH)}</h3><p class="shs">${esc(x.seeP)}</p>${r("stShT","t",x.seeT,x.seeTS)}${r("stShS","s",x.seeSt,x.seeStS)}${r("stShB","b",x.seeB,x.seeBS)}<p class="shs" style="margin-top:10px">${esc(x.seeNote)}</p></div>`);
@@ -6122,11 +6174,11 @@ function openHow(){const x=X();sheet(`<div class="stSh"><h3>💡 ${esc(x.howH)}<
 function openDel(){const x=X();
  sheet(`<div class="stSh"><h3 style="color:light-dark(#b3261e,#ffb4ab)">${esc(x.delH)}</h3><p>${esc(x.delP)}</p><p class="shs">${esc(x.delP2)}</p><div class="shb"><button class="btn" id="stDbk">⬇ ${esc(x.delBk)}</button></div><div class="shb" style="margin-top:12px"><button class="btn" id="stDc">${esc(x.cancel)}</button><button class="btn stDel" id="stDn">${esc(x.next)}</button></div></div>`);
  $("stDbk").onclick=()=>{dlFile("backup-saya-alkitab-2027-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(myBackup()),"application/json");lsSet("alkitabBkDl",Date.now())};
- $("stDc").onclick=closeSheet;$("stDn").onclick=delStep2}
+ $("stDc").onclick=()=>backSheet();$("stDn").onclick=delStep2}
 function delStep2(){const x=X();
  sheet(`<div class="stSh"><h3 style="color:light-dark(#b3261e,#ffb4ab)">${esc(x.delH)}</h3><label for="stTy" class="shs">${esc(x.delTy)}</label><input class="stTy" id="stTy" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="stDm"><p class="sterr" id="stDm" role="status"></p><div class="shb"><button class="btn" id="stDc2">${esc(x.cancel)}</button><button class="btn stDel" id="stDg" disabled>${esc(x.delGo)}</button></div></div>`);
  const i=$("stTy"),g=$("stDg");i.focus();i.oninput=()=>{g.disabled=i.value.trim()!=="DELETE"};
- $("stDc2").onclick=closeSheet;
+ $("stDc2").onclick=()=>backSheet();
  g.onclick=async()=>{if(i.value.trim()!=="DELETE")return;const m=$("stDm");if(!navigator.onLine){m.textContent=x.delNet;return}g.disabled=true;i.disabled=true;$("stDc2").disabled=true;g.textContent=x.delRun;
   try{await delAll()}catch(e){console.error(e);m.textContent=e&&e.code==="auth/popup-closed-by-user"||e&&e.code==="auth/cancelled-popup-request"?x.delAuth:x.delFail;g.textContent=x.delGo;g.disabled=false;i.disabled=false;$("stDc2").disabled=false;if(e&&e.stopped)setTimeout(()=>location.reload(),2500)}}}
 async function delAll(){const u=auth&&auth.currentUser;if(!u||!db)throw new Error("no user");
@@ -6152,7 +6204,7 @@ try{if(sessionStorage.getItem("alkitabDel")){sessionStorage.removeItem("alkitabD
 /* left the group = no garden */
 const leftGrp=()=>!SHR.t&&!SHR.s&&!SHR.b;window.leftGrp=leftGrp;
 function showLeft(){const x=X();sheet(`<div class="stSh"><h3>🏡 ${esc(x.lfH)}</h3><p>${esc(x.lfP)}</p><div class="shb"><button class="btn pri" id="stRj">${esc(x.lfY)}</button><button class="btn" id="stRjC">${esc(x.close)}</button></div></div>`);
- $("stRjC").onclick=closeSheet;$("stRj").onclick=async()=>{$("stRj").disabled=true;await setShare({t:1,s:1,b:1});closeSheet();toastMsg(x.joined);drawSet();setTimeout(openKebun,250)}}
+ $("stRjC").onclick=()=>backSheet();$("stRj").onclick=async()=>{$("stRj").disabled=true;await setShare({t:1,s:1,b:1});closeSheet();toastMsg(x.joined);drawSet();setTimeout(openKebun,250)}}
 {const _ok=openKebun;openKebun=function(){if(me&&leftGrp()){showLeft();return}return _ok.apply(this,arguments)};
  const _km=window.kbOpenMember;if(_km)window.kbOpenMember=function(){if(me&&leftGrp()){showLeft();return}return _km.apply(this,arguments)}}
 /* page plumbing */
@@ -6532,6 +6584,8 @@ const _dt=drawTree;drawTree=function(){const prev=TRN,wasW=!!(TRS&&!TRS.dead&&TR
 /* when the clock passes into dusk or night, repaint my tree */
 let TOD=a7Tod();setInterval(()=>{const t=a7Tod();if(t!==TOD){TOD=t;drawTree()}},60000);
 /* ---- garden ---- */
+/* v207: lembar yang kembali tampil: hidupkan lagi partikelnya */
+window.a7Hidup=()=>{D.querySelectorAll("#ov .a7fx").forEach(c=>{if(c.a7&&!E.includes(c.a7))E.push(c.a7)});go()};
 function garden(){const wrap=D.querySelector("#ov .kbwrap"),zv=wrap&&wrap.querySelector(".kbsv"),ki=zv&&zv.querySelector(".kbin");if(!ki||wrap.querySelector(".a7w"))return;const W=A7G.W,WF=W/1200,tod=a7Tod();
  wrap.classList.add("a7host");
  if(WF>1){zv.classList.add("kbwide");ki.style.width=(WF*100)+"%";const hint=D.createElement("div");hint.className="a7hint";hint.textContent=I()?"Geser kebun ke samping →":"Swipe the garden sideways →";wrap.appendChild(hint);setTimeout(()=>zv.addEventListener("scroll",()=>hint.classList.add("off"),{once:true,passive:true}),600)}
@@ -6998,7 +7052,7 @@ window.prioHold=function(fn){if(!me||!(HOLD||$("wlc")||$("nyc")))return false;if
 let wMo=null;function wWatch(){if(wMo)return;let t=0;const go=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;if(!busyW()){if(HOLD||PQ.length)kick();if(!HOLD&&PQ.length)release()}})};
  wMo=new MutationObserver(go);wMo.observe(D.body,{childList:true});const ov=$("ov");if(ov)wMo.observe(ov,{attributes:true,attributeFilter:["hidden"]})}
 D.addEventListener("visibilitychange",()=>{if(!D.hidden&&me)kick()});
-const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){NWO=NWA=false;newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
+const _okW=openKebun;openKebun=function(){const r=_okW.apply(this,arguments);try{if(me&&!(typeof leftGrp==="function"&&leftGrp())){if(!SHBACK)NWO=NWA=false;newList();const u=pending();if(u)setTimeout(()=>{if(!$("wlc")&&!$("hbr"))showWel(u)},350)}}catch(e){console.error(e)}return r};
 const GARDEN={latar:"taman",props:["pohon","pohon","bunga","pohon"],efek:["burung"],waktu:"pagi"};
 let W=null;
 /* v161: tombol ID/EN di kartu sambutan (kartu menutupi tombol bahasa di header). Klik ditangani listener [data-lang] utama, lalu kartu yang terbuka digambar ulang. */
@@ -7096,7 +7150,7 @@ function editMsg(){if(!canEdit())return;closeWel();const x=HT(),s0=sbRaw(),l=lea
  $("wlEF").onchange=()=>{const f=$("wlEF").files&&$("wlEF").files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{try{const S=160,c=D.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);ED.foto=c.toDataURL("image/jpeg",.85);ED.g=false;pv()}catch(_){er(x.fErr)}URL.revokeObjectURL(u)};
   im.onerror=()=>{er(x.fErr);URL.revokeObjectURL(u)};im.src=u};
- const put=async(sb,legacy)=>{const b=$("wlES");b.disabled=true;try{const body={sambutan:sb,...legacy,by:me,byNm:(nick[me]||names[me]||"").slice(0,40),at:Date.now()};await db.doc(`groups/${GID}`).set(body,{merge:true});GRP={...GRP,...body};closeSheet();refreshOpen();if(typeof toastMsg==="function")toastMsg(I()?"✅ Pesan sambutan tersimpan":"✅ Welcome message saved")}catch(e){b.disabled=false;er(T.fail||"Gagal")}};
+ const put=async(sb,legacy)=>{const b=$("wlES");b.disabled=true;try{const body={sambutan:sb,...legacy,by:me,byNm:(nick[me]||names[me]||"").slice(0,40),at:Date.now()};await db.doc(`groups/${GID}`).set(body,{merge:true});GRP={...GRP,...body};backSheet();refreshOpen();if(typeof toastMsg==="function")toastMsg(I()?"✅ Pesan sambutan tersimpan":"✅ Welcome message saved")}catch(e){b.disabled=false;er(T.fail||"Gagal")}};
  $("wlES").onclick=()=>{const v=$("wlER").value;let ayat,ayatT="",ayatEn="",ayatTEn="";if(v==="c"){ayatEn=$("wlERf2").value.trim().slice(0,40);ayatTEn=$("wlEV2").value.trim().slice(0,400);ayat=$("wlERf").value.trim().slice(0,40);ayatT=$("wlEV").value.trim().slice(0,400);if(!ayat||!ayatT){ayat=AYS[0][0];ayatT=""}}else ayat=AYS[+v][0];
   const k=AYS.find(a=>a[0]===ayat),p=ownTx($("wlEM").value.slice(0,300),"msgDef");
   put({nama:$("wlEN").value.trim().slice(0,40),namaG:$("wlEN").value.trim()===(nick[me]||names[me]||"").trim(),foto:ED.g?fotoOk(MEPH):ED.foto,fotoG:ED.g,sebutan:SL(s0.sebutan,40)||HX.id.sbDef,sebutanEn:SL(s0.sebutanEn,40),pesan:p,pesanEn:ownTx($("wlEM2").value.slice(0,300),"msgDef"),ayat,ayatT,ayatEn,ayatTEn},{pesan:p,ayat,ayatT:k?k[1]:ayatT})};
@@ -7125,6 +7179,7 @@ function newList(){const sh=$("ov").querySelector(".sh"),at=sh&&sh.querySelector
  <div class="wlAct"><button type="button" class="pbtn pri" data-wln="all"${NWB?" disabled":""}>${esc(x.nwB(n))}</button>${NWO?"":`<button type="button" class="pbtn" data-wln="tog">${esc(x.nwV)}</button>`}</div>${NWO?`<div class="wlRws">${(MEM[me]&&isNewM(me)?[me]:[]).concat(NWA?l:l.slice(0,5)).map(row).join("")}</div>${!NWA&&l.length>5?`<button type="button" class="wlMr" data-wln="more">${esc(x.nwM(l.length-5))}</button>`:""}`:""}`;
  if(!box){box=D.createElement("section");box.className="pml wlNew";at.after(box)}
  if(box._h===h)return;const f=box.contains(D.activeElement);box.innerHTML=box._h=h;if(f)(box.querySelector(".wlHd[data-wln]")||box.querySelector("button")).focus({preventScroll:true})}
+window.kbBaru=()=>{if(me&&!(typeof leftGrp==="function"&&leftGrp()))newList()};/* v207 */
 /* satu batch berisi satu sapaan per orang; kalau batch ditolak (misalnya satu akun baru saja dihapus), sisanya dikirim sendiri-sendiri */
 async function waveAll(){if(NWB||!me||!db)return;const l=newOnes().filter(u=>!wvd(u)),my=me;if(!l.length)return;NWB=true;refreshOpen();
  const ref=u=>db.doc(`groups/${GID}/members/${u}`),add=()=>({welcomedBy:firebase.firestore.FieldValue.arrayUnion(my)});let ok=l;
@@ -8179,7 +8234,7 @@ const HL=[];let EL=null,FK=null;
 const kamusL=()=>{const o=new Map(),n=s=>String(s).toLowerCase().trim();const a=kataSemua()||{};for(const k in a)if(a[k]&&a[k].kata)o.set(n(a[k].kata.id),{k,...a[k]});
  ((PJ&&PJ.km)||[]).forEach(r=>{if(!o.has(n(r[0])))o.set(n(r[0]),{kata:{id:r[0],en:r[1]},arti:{id:r[2],en:r[3]}})});return[...o.values()].sort((x,y)=>tx(x.kata).localeCompare(tx(y.kata),I()?"id":"en"))};
 const tgl=(m,d)=>I()?d+" "+MON[m]:MON[m]+" "+d;
-const lembar=h=>{sheet(`<div class="mhS">${h}<button type="button" class="btn alt" data-mhx>${tr("Tutup","Close")}</button></div>`);D.querySelector("#ov [data-mhx]").onclick=()=>closeSheet()};
+const lembar=h=>{sheet(`<div class="mhS">${h}<button type="button" class="btn alt" data-mhx>${tr("Tutup","Close")}</button></div>`);D.querySelector("#ov [data-mhx]").onclick=()=>backSheet()};
 const kataLembar=w=>lembar(`<h3>${esc(tx(w.kata))}</h3><p>${esc(tx(w.arti))}</p><div class="rq">${refH(w.ref)}</div>`);
 const ZB=["pintu","mezbah","bejana","roti","kandil","ukupan","tabir","tabut"];
 const benda=()=>{const s=G[fS].denah;return Object.keys(s).map(k=>{const b=s[k];return Array.isArray(b)?{k,nama:b[0],fungsi:b[1],ref:[b[2],b[3]],yr:b[4],yi:b[5]}:{k:Array.isArray(s)?b.id||b.k||b.kunci||ZB[k]:k,nama:b.nama,fungsi:b.fungsi||b.arti,ref:b.ref||b.ayat,yr:b.yesusRef||b.yesus&&b.yesus.ref||b.refPB,yi:b.yesusIsi||b.yesus&&(b.yesus.isi||b.yesus)||b.isiPB}})};
@@ -8659,6 +8714,9 @@ kal();
 /* salinan untuk offline */
 setTimeout(()=>{if(me&&navigator.onLine)siapA()},9000);
 }
+/* v207: membuka Kebun atau pohon yang sudah ada di bawah lembar ini = kembali ke lembar itu (harus paling luar, sesudah semua pembungkus openKebun/kbOpenMember) */
+{const _ok=openKebun;openKebun=function(){return keInduk("kebun")?void 0:_ok.apply(this,arguments)};
+ const _om=window.kbOpenMember;window.kbOpenMember=function(u){const s=!u||u==="_me"||u===me;return keInduk(s?"pohon":"m:"+u)?void 0:_om.apply(this,arguments)};}
 }
 </script>
 
