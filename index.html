@@ -5345,17 +5345,23 @@ let PUSHH=lsGet("alkitabPushH",""),PUSHOK=!!PUSHH&&"Notification" in window&&Not
 function fbMsg(){return new Promise((res,rej)=>{if(window.firebase&&firebase.messaging)return res();const s=D.createElement("script");s.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";s.onload=()=>res();s.onerror=rej;D.head.appendChild(s)})}
 async function pushHash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return"x"+h.toString(16)}}
 const remRm=()=>{if(!REM.on)return[];const o=new Date().getTimezoneOffset(),m=s=>{const p=String(s).split(":");return(+p[0]||0)*60+(+p[1]||0)},f=t=>((m(t)+o)%1440+1440)%1440,r=[f(REM.t)];if(REM.jr||REM.eve&&m(REM.t)<m("20:00"))r.push(f("20:00"));return[...new Set(r)]};
-async function pushSync(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.kb","push.rm","push.t","push.tz","push.only","push.eve","push.jr","push.jd","push.lang","push.at"];
+/* v210: satu pendaftaran pada satu waktu. Dua getToken bersamaan bisa membuat salah satu token tidak berlaku */
+let PSQ=Promise.resolve();const pushSync=test=>{const r=PSQ.then(()=>pushSync1(test));PSQ=r.catch(()=>{});return r};
+async function pushSync1(test){if(!VAPID||!me||!ref2)return false;const f=["push.on","push.rd","push.ka","push.kx","push.kb","push.rm","push.t","push.tz","push.only","push.eve","push.jr","push.jd","push.lang","push.at"];
  const base={on:false,rd:!!REM.on,ka:REM.ka!==false,kx:REM.kx||[],kb:!!REM.kb,rm:remRm(),t:REM.t,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),only:REM.only,eve:REM.eve,jr:REM.jr,jd:jrHari(),lang:L,at:Date.now()};
  const del=()=>firebase.firestore.FieldValue.delete(),oldH=PUSHH;PUSHBUSY=true;drawPs();
  try{if("Notification" in window&&Notification.permission==="granted"){PUSHERR="";await fbMsg();if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported())){PUSHERR="sup";throw 0}
-   const reg=await navigator.serviceWorker.ready,token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!token)throw 0;
+   const reg=await navigator.serviceWorker.ready;
+   /* v210: Firebase menyimpan token di HP sampai 7 hari tanpa memeriksa apakah masih berlaku. Kalau server sudah mencabutnya (ditolak FCM), langganan lama dilepas supaya getToken membuat token baru. Sekali juga untuk pendaftaran sebelum v210 */
+   if(oldH){let mati=!lsGet("alkitabPushV",0);if(!mati){const sn=await ref2.get().catch(()=>null);mati=!!(sn&&sn.exists&&!(sn.metadata&&sn.metadata.fromCache)&&!(((sn.data().push||{}).tokens||{})[oldH]))}
+    if(mati)try{const s=await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}}
+   const token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!token)throw 0;
    const h=await pushHash(token),ua=isIOS?"ios":/android/i.test(navigator.userAgent)?"android":"web";
    base.on=true;base.token=token;base.tokens={[h]:{t:token,at:Date.now(),ua}};f.push("push.token","push.tokens."+h);
    if(oldH&&oldH!==h){base.tokens[oldH]=del();f.push("push.tokens."+oldH)}
    /* v201: HP ini pindah dari link lama: lepas pengingat link lama supaya tidak datang dua kali */
    {const q=lsGet("alkitabPushLama","");if(/^\w{4,20}$/.test(q)&&q!==h&&q!==oldH){base.tokens[q]=del();f.push("push.tokens."+q)}if(q)lsSet("alkitabPushLama","")}
-   PUSHH=h;lsSet("alkitabPushH",h);if(test){base.test=Date.now();f.push("push.test")}}
+   PUSHH=h;lsSet("alkitabPushH",h);lsSet("alkitabPushV",210);if(test){base.test=Date.now();f.push("push.test")}}
   else{/* no permission on this device: forget only this device; other devices of the same account keep their push */
    if(oldH){base.tokens={[oldH]:del()};f.push("push.tokens."+oldH);PUSHH="";lsSet("alkitabPushH","")}
    const sn=await ref2.get().catch(()=>null),p=(sn&&sn.exists&&sn.data().push)||{};base.on=Object.keys(p.tokens||{}).some(k=>k!==oldH)}
@@ -6064,7 +6070,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v209";
+window.APPV="v210";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";

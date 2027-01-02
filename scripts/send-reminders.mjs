@@ -12,6 +12,9 @@ admin.initializeApp({ credential: admin.credential.cert(JSON.parse(raw)) });
 const db = admin.firestore();
 const DAYS = JSON.parse(fs.readFileSync(new URL("../reminder-days.json", import.meta.url), "utf8"));
 const WINDOW = 90; // minutes after the chosen time in which a late run may still send
+// GitHub sometimes leaves hours between two runs (4 h 19 min on 2 Jan 2027), so the main daily reminder may come late, but not after 21:00
+const LATE = 360;
+const dueNow = (k, a, min) => min >= a && (min < a + WINDOW || (k === "a" && min < a + LATE && min < 21 * 60));
 const mins = t => { const [h, m] = String(t || "").split(":"); return (+h || 0) * 60 + (+m || 0); };
 const TXT = {
   id: { jurnal: "Bacaan hari ini sudah selesai 🌿 Tulis satu hal yang Tuhan ajarkan di Jurnal Alkitab.", title: "Baca Alkitab 2027", body: (n, b, l) => `${l}\nHari ${n} · ${b}.`, test: "Ini notifikasi percobaan. Pengingat sudah siap, walaupun aplikasinya tertutup 🌱" },
@@ -48,14 +51,18 @@ const isRead = (checks, mmdd) => {
 // Devices that have not opened the app for 60 days are skipped.
 function tokensOf(p) {
   const out = new Map(), old = Date.now() - 60 * 864e5;
-  if (p.tokens && typeof p.tokens === "object") for (const h in p.tokens) { const e = p.tokens[h]; if (e && typeof e.t === "string" && e.t && !(+e.at && +e.at < old)) out.set(e.t, h); }
-  if (typeof p.token === "string" && p.token && !out.has(p.token)) out.set(p.token, null);
-  return [...out].map(([t, h]) => ({ t, h }));
+  if (p.tokens && typeof p.tokens === "object") for (const h in p.tokens) { const e = p.tokens[h]; if (e && typeof e.t === "string" && e.t && !(+e.at && +e.at < old)) out.set(e.t, { h, at: +e.at || 0, ua: String(e.ua || "").slice(0, 10) }); }
+  if (typeof p.token === "string" && p.token && !out.has(p.token)) out.set(p.token, {});
+  return [...out].map(([t, x]) => ({ t, h: x.h || null, at: x.at, ua: x.ua }));
 }
-const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token", "messaging/invalid-argument"]);
+const DEAD = new Set(["messaging/registration-token-not-registered", "messaging/invalid-registration-token"]);
+// invalid-argument can also mean a fault in our message, so it only counts when FCM says the token is the problem
+const isDead = e => DEAD.has(e && e.code) || (e && e.code === "messaging/invalid-argument" && /registration token/i.test(e.message || ""));
 // v198 news about a reply opens that reply: the newest one, when everything in the notification is of one kind
 const repKey = l => { const e = l[l.length - 1]; return l.every(x => x.ty === e.ty) && /^(rr|sr):/.test(e.k) ? e.k : ""; };
 // Sends to every device of the member; devices FCM refuses are removed from the doc (upd).
+// kind and age of a device for the log, never the token itself
+const x0 = x => `${x.ua || "?"}, registered ${x.at ? Math.round((Date.now() - x.at) / 36e5) + " h ago" : "?"}`;
 async function sendAll(p, upd, lang, body, tag, title, url, k) {
   const list = tokensOf(p);
   if (!list.length) return 0;
@@ -66,9 +73,9 @@ async function sendAll(p, upd, lang, body, tag, title, url, k) {
   });
   let ok = 0, dead = 0;
   res.responses.forEach((r, i) => {
-    if (r.success) { ok++; return; }
+    if (r.success) { ok++; arrived++; return; }
     const code = r.error && r.error.code;
-    if (!DEAD.has(code)) { console.error("fcm", code, r.error && r.error.message); return; }
+    console.error("fcm", code, r.error && r.error.message, "| device", (x0(list[i]))); if (!isDead(r.error)) return;
     dead++; const x = list[i];
     if (x.h) upd[`push.tokens.${x.h}`] = admin.firestore.FieldValue.delete();
     if (p.token === x.t) upd["push.token"] = admin.firestore.FieldValue.delete();
@@ -82,7 +89,7 @@ const LIVE3 = Date.parse("2026-12-19T17:40:00Z");
 let ACT = { byUser: {}, names: {} };
 try { ACT = await collectActivity(db); } catch (e) { console.error("activity", e && e.message); }
 const snap = await db.collection("progress").where("push.on", "==", true).get();
-let sent = 0, skipped = 0, off = 0, imm = 0;
+let sent = 0, skipped = 0, off = 0, imm = 0, arrived = 0;
 for (const doc of snap.docs) {
   const d = doc.data(), p = d.push || {};
   if (!tokensOf(p).length) continue;
@@ -135,7 +142,7 @@ for (const doc of snap.docs) {
       if (p.jr) slots.push(["j", "20:00", read && p.jd !== now.date]);
       for (const [k, t, want] of slots) {
         const a = mins(t);
-        if (now.min >= a && now.min < a + WINDOW && s[k] !== now.date) {
+        if (dueNow(k, a, now.min) && s[k] !== now.date) {
           if (want && k === "j") { await sendAll(p, upd, lang, TXT[lang].jurnal, `alkitab-${now.date}-j`, TXT[lang].title, "./?v=jurnal"); sent++; }
           else if (want) { await sendAll(p, upd, lang, TXT[lang].body(DAYS.doy[now.mmdd], DAYS[lang][now.mmdd], DAYS[lang === "en" ? "len" : "lid"][now.mmdd]), `alkitab-${now.date}-${k}`); sent++; } else skipped++;
           upd[`push.sent.${k}`] = now.date;
@@ -147,6 +154,6 @@ for (const doc of snap.docs) {
   }
   if (Object.keys(upd).length) await doc.ref.update(upd).catch(e => console.error("update", e.message));
 }
-console.log(`members with push: ${snap.size}, sent: ${sent}, skipped (already read): ${skipped}, friends' news sent at once: ${imm}, expired devices removed: ${off}`);
+console.log(`members with push: ${snap.size}, sent: ${sent}, skipped (already read): ${skipped}, friends' news sent at once: ${imm}, expired devices removed: ${off}, accepted by FCM: ${arrived}`);
 // anonymous group numbers for Kilas balik Sabtu; after the reminders, so a problem here never delays them
 try { console.log("favorit:", await updateFavorit(db)); } catch (e) { console.error("favorit", e && e.message); }
