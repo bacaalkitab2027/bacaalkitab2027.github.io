@@ -3511,7 +3511,17 @@ function roleDraw(){document.querySelectorAll("role-t,role-i").forEach(e=>{const
 const nmFill=(f,...h)=>esc(f(...h.map((_,i)=>String.fromCharCode(57344+i)))).replace(/[\ue000-\ue003]/g,c=>h[c.charCodeAt(0)-57344]??"");
 /* v184: berkat hanya bisa dibaca dan dibagikan anggota yang sudah masuk. Tombol Bagikan ada di setiap berkat yang tampil. */
 const pubNote=()=>L==="id"?"👥 Berkatmu bisa dibaca dan dibagikan semua anggota yang sudah masuk.":"👥 Your blessing can be read and shared by all signed-in members.";
-const shareB=(u,nk)=>me&&!isHidden({u,nk})?`<button class="del krB" data-bkshare="${esc(u)}|${esc(nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:"";
+const shareB=(u,nk)=>(me&&!isHidden({u,nk})?`<button class="del krB" data-bkshare="${esc(u)}|${esc(nk)}">📤 ${L==="id"?"Bagikan":"Share"}</button>`:"")+editB(u,nk);
+/* v216: berkat sendiri yang sudah diposting bisa diedit (teks dan ayat). Kuncinya tetap, jadi balasan dan "mendoakan" tidak hilang. */
+const editB=(u,nk)=>me&&u===me?`<button class="del krB" data-bkedit="${esc(nk)}">✏️ Edit</button>`:"";
+function openEditBk(nk){const I=L==="id",o=me&&(notes[me]||{})[nk];if(!o||!canW)return;const u=me;SHK={k:"editbk:"+nk};
+  sheet(`<h3>✏️ ${I?"Edit berkat":"Edit blessing"}</h3><div class="frm"><label class="shs" for="ebT">${I?"Berkatmu":"Your blessing"}</label><textarea id="ebT" maxlength="2000" style="min-height:140px">${esc(o.t)}</textarea><label class="shs" for="ebV">${I?"Ayat":"Verse"}</label>${ayInp("ebV",ayClean(o.v))}<button class="btn pri" id="ebS">${I?"Simpan":"Save"}</button></div><p class="shs">${I?"Perubahan terlihat oleh semua anggota dan di kartu story.":"All members see the change, and so does the story card."}</p>`);
+  $("ebS").onclick=async()=>{const b=$("ebS"),ta=$("ebT"),t=ta.value.trim(),v=ayClean($("ebV").value);if(!t){ta.focus();return}
+    b.disabled=true;b.textContent=T.sending;
+    try{const n=myNotes(u);if(me!==u||!n[nk])throw new Error("berkat tidak ada lagi");n[nk]={...n[nk],t};if(v)n[nk].v=v;else delete n[nk].v;
+      const w=writeUser(u,n),off=!navigator.onLine;if(off)w.catch(()=>{});else await w;if(me!==u)return;notes[u]=n;drawDays();drawPages();if(b.isConnected)backSheet();
+      toastMsg(off?(I?"Sedang offline. Perubahan terkirim saat internet kembali.":"You're offline. The change is sent when you're back online."):I?"Berkat diperbarui":"Blessing updated","💗")}
+    catch(e){if(b.isConnected){b.disabled=false;b.textContent=I?"Simpan":"Save"}toastMsg(I?"Berkat belum tersimpan. Coba lagi.":"The blessing was not saved. Try again.","⚠️")}}}
 /* v188: ayat di berkat ditulis sendiri (boleh kosong), disimpan di catatan berkat sebagai v */
 const ayL=()=>L==="id"?"Ayat (boleh kosong), mis. Matius 7:24":"Verse (optional), e.g. Matthew 7:24";
 const ayClean=v=>typeof v==="string"?v.replace(/\s+/g," ").trim().slice(0,200):"";
@@ -3555,6 +3565,7 @@ document.addEventListener("click",e=>{
   const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);try{localStorage.setItem("alkitabLang",L)}catch(_){ }goLbl();if(typeof acct==="function"&&auth!==undefined)acct(auth&&AUST==="load"?undefined:auth?auth.currentUser:null);render();return}
   const b=e.target.closest("[data-bk]");if(b){const k=b.dataset.bk;open.has(k)?open.delete(k):open.add(k);drawDays();return}
   const s=e.target.closest("[data-send]");if(s){send(s.dataset.send,s);return}
+  const eb=e.target.closest("[data-bkedit]");if(eb){openEditBk(eb.dataset.bkedit);return}
   const x=e.target.closest("[data-del]");if(x){const[u,nk]=x.dataset.del.split("|");if(x.dataset.ok){delNote(u,nk)}else{x.dataset.ok=1;x.textContent=T.delOk}return}
 });
 function myNotes(u){return{...(notes[u]||{})}}
@@ -4263,7 +4274,7 @@ function myMonth(m){const mm=pad(m+1),out=[];for(const u in notes){const ns=note
 const ppl=l=>new Set(l.map(n=>n.u)).size;
 function sumText(m,l){return MON[m]+" 2027 · "+SX[L].n(l.length)+" · "+SX[L].ppl(ppl(l))+"\n\n"+l.map(x=>x.d+" "+MS[m]+" · "+x.nm+" · "+x.ref+"\n"+x.t).join("\n\n")+"\n\n"+APPURL}
 function openSummary(m){if(!me){askLogin();return}
-  const x=SX[L],l=myMonth(m);
+  const x=SX[L],l=myMonth(m);SHK={k:"bulan",f:()=>openSummary(m),s:()=>myMonth(m).map(n=>n.nk+n.t).join("|")};
   sheet(`<h3>📖 ${x.t}</h3><div class="chips" id="smPick">${MS.map((n,i)=>`<button class="chip" data-sm="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
   <p class="shs" style="margin-top:12px">${MON[m]} 2027 · ${x.n(l.length)}${l.length?" · "+x.ppl(ppl(l)):""}</p>`+(l.length?l.map(n=>`<div class="note"><b>${esc(n.nm)}${roleT(n.u)}${n.u===me?T.you:""}</b><small>${n.d} ${MS[m]} · ${esc(n.ref)}</small><p>${esc(n.t)}</p>${shareB(n.u,n.nk)}</div>`).join("")+`<div class="shb" style="margin-top:12px">${l.some(n=>n.u===me)?`<button class="btn pri" id="smCard">📤 ${L==="id"?"Bagikan berkatku":"Share my blessings"}</button>`:""}<button class="btn" id="smKol">🖼 ${L==="id"?"Kolase":"Collage"}</button><button class="btn" id="smCopy">${x.copy}</button><button class="btn" id="smDl">${x.dl}</button></div>`:`<p class="empty">${x.none}</p>`));
   $("smPick").onclick=e=>{const b=e.target.closest("[data-sm]");if(b)openSummary(+b.dataset.sm)};
@@ -6269,7 +6280,7 @@ drawAll();
 D.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(drawAll,0)});
 window.visAll=()=>VIS;
 /* v118: version + screen numbers at the bottom of Settings, so a screenshot shows which version the phone runs */
-window.APPV="v215";
+window.APPV="v216";
 }
 /* v120: Settings is a page (body data-view=set, #dSet) instead of a pop up. Same features and data keys as before; new prefs: alkitabTr (default translation), alkitabVidOff, alkitabShare + berkat/{uid}.hide {t,s,b} (what my group sees). */
 {const D=document,I=()=>L==="id";
